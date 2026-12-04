@@ -414,10 +414,11 @@
   // El enlace de cada curso es inscripcion.html?curso=<clave>
   const COURSES = {
     "diseno-grafico": {
-      open: true,
+      open: false,
+      closedText: "Las inscripciones de este curso están cerradas. La próxima edición tiene fecha por definir.",
       title: "Diseño gráfico básico para emprendedores",
       text: "Aprende los fundamentos del diseño para que tus publicaciones, tu logo y tus materiales se vean profesionales.",
-      start: "1 de diciembre",
+      start: "Fecha por definir",
       duration: "1 semana",
       finish: { label: "Al terminar", value: "Certificado", icon: "award" },
       price: "2,000 CUP",
@@ -437,14 +438,19 @@
       ],
     },
     "claude-basico": {
-      open: false,
+      open: true,
+      edition: "2.ª edición",
       title: "Aprende Claude Básico",
-      closedText: "Las inscripciones de esta edición están cerradas. Habrá una nueva edición a mediados de diciembre.",
       text: "Aprende desde cero a usar Claude: crea tu cuenta, conecta tus herramientas, configura skills y escribe prompts que funcionan.",
-      start: "Por confirmar",
+      start: "Mediados de diciembre",
       duration: "3 días",
       finish: { label: "Modalidad", value: "Online", icon: "globe" },
       price: "1,000 CUP",
+      // PDF con el detalle del contenido (pendiente de crear en documents/).
+      pdf: {
+        url: "documents/Aprende-Claude-Basico.pdf",
+        label: "Descargar contenido detallado (PDF)",
+      },
       topics: [
         "Qué es Claude",
         "Crear tu cuenta en Claude",
@@ -475,10 +481,10 @@
       else notify.remove();
       document.title = "Curso no disponible | Kozei STUDIO";
     } else {
-      document.title = `Inscripción: ${course.title} | Kozei STUDIO`;
+      document.title = `Inscripción: ${course.title}${course.edition ? ` (${course.edition})` : ""} | Kozei STUDIO`;
 
       // Información del curso
-      $("#courseTitle").textContent = course.title;
+      $("#courseTitle").textContent = course.edition ? `${course.title} · ${course.edition}` : course.title;
       $("#courseText").textContent = course.text;
       const facts = [
         ["calendar", "Comienza", course.start],
@@ -562,7 +568,7 @@
         }
 
         const lines = [
-          `Hola, quiero inscribirme en el curso *${course.title}* (comienza el ${course.start}).`,
+          `Hola, quiero inscribirme en el curso *${course.title}*${course.edition ? ` (${course.edition})` : ""} (comienza: ${course.start}).`,
           "",
           `Nombre: ${fields.name.el.value.trim()}`,
           `WhatsApp: ${fields.phone.el.value.trim()}`,

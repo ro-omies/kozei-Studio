@@ -154,10 +154,9 @@
             <a class="pill reveal" href="#cursos">
               <span class="pill__dot" aria-hidden="true"></span>
               <span class="pill__text"
-                ><span class="pill__label">Próximo curso:</span>
-                <strong>1 de diciembre</strong></span
+                ><span class="pill__label">Nueva edición:</span>
+                <strong>Aprende Claude Básico</strong></span
               >
-              <span class="pill__count" id="countdown"></span>
             </a>
 
             <h1 class="hero__title" data-split>
@@ -741,9 +740,9 @@
               ¿Prefieres hacerlo tú? Aprende con nuestros cursos.
             </h2>
             <p class="section__lead reveal">
-              Aprendes con ejercicios reales y acompañamiento directo. Para
-              inscribirte, llena el formulario del curso y confirma tu lugar
-              por WhatsApp.
+              Aprendes con ejercicios reales y acompañamiento directo. Descarga
+              el PDF con la información detallada y, cuando estés listo, llena
+              el formulario del curso y confirma tu lugar por WhatsApp.
             </p>
           </div>
 
@@ -751,39 +750,47 @@
           <div class="courses-group courses-group--open">
             <h3 class="courses-group__title">Cursos abiertos</h3>
             <div class="courses courses--open">
-              <!-- Curso destacado -->
-              <article class="card card--forest card--featured" data-card>
+              <!-- Curso Aprende Claude Básico: 2.ª edición (inscripciones abiertas) -->
+              <article class="card card--plain" id="curso-claude" data-card>
                 <div class="card__top">
                   <span class="badge badge--open">Inscripciones abiertas</span>
+                  <span class="badge badge--edition">2.ª edición</span>
                 </div>
-                <h3 class="card__title">
-                  Diseño gráfico básico para emprendedores
-                </h3>
+                <h3 class="card__title">Aprende Claude Básico</h3>
                 <p class="card__text">
-                  Aprende los fundamentos del diseño para que tus publicaciones,
-                  tu logo y tus materiales se vean profesionales.
+                  Aprende desde cero a usar Claude: crea tu cuenta, conecta tus
+                  herramientas, configura skills y escribe prompts que funcionan.
                 </p>
-
-                <ul class="facts">
-                  <li>
-                    <span class="icon" data-icon="calendar"></span>
-                    <div>
-                      <small>Comienza</small><strong>1 de diciembre</strong>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="icon" data-icon="tag"></span>
-                    <div><small>Precio</small><strong>2,000 CUP</strong></div>
-                  </li>
-                </ul>
-
-                <a
-                  class="btn btn--primary btn--magnetic"
-                  href="inscripcion.html?curso=diseno-grafico"
-                >
-                  <span>Ver detalles e inscribirme</span>
-                  <span class="btn__icon" data-icon="arrow"></span>
-                </a>
+                <dl class="meta">
+                  <div>
+                    <dt>Comienza</dt>
+                    <dd>Mediados de diciembre</dd>
+                  </div>
+                  <div>
+                    <dt>Duración</dt>
+                    <dd>3 días</dd>
+                  </div>
+                  <div>
+                    <dt>Precio</dt>
+                    <dd>2,500 CUP</dd>
+                  </div>
+                </dl>
+                <div class="card__actions">
+                  <a
+                    class="btn btn--outline"
+                    href="documents/Informacion_del_curso_Aprende_Claude.pdf"
+                    download
+                  >
+                    <span>Más información</span>
+                  </a>
+                  <a
+                    class="btn btn--primary btn--magnetic"
+                    href="inscripcion.html?curso=claude-basico"
+                  >
+                    <span>Inscribirme</span>
+                    <span class="btn__icon" data-icon="arrow"></span>
+                  </a>
+                </div>
               </article>
             </div>
           </div>
@@ -822,32 +829,34 @@
                 </button>
               </article>
 
-              <!-- Curso Aprende Claude Básico (cerrado; nueva edición a mediados de diciembre) -->
-              <article class="card card--plain" id="curso-claude" data-card>
+              <!-- Diseño gráfico básico para emprendedores (cerrado; fecha por definir) -->
+              <article class="card card--plain" id="curso-diseno" data-card>
                 <div class="card__top">
                   <span class="badge badge--closed">Inscripciones cerradas</span>
                 </div>
-                <h3 class="card__title">Aprende Claude Básico</h3>
+                <h3 class="card__title">
+                  Diseño gráfico básico para emprendedores
+                </h3>
                 <p class="card__text">
-                  Aprende desde cero a usar Claude: crea tu cuenta, conecta tus
-                  herramientas, configura skills y escribe prompts que funcionan.
+                  Aprende los fundamentos del diseño para que tus publicaciones,
+                  tu logo y tus materiales se vean profesionales.
                 </p>
                 <dl class="meta">
                   <div>
-                    <dt>Comenzó</dt>
-                    <dd>16 de noviembre</dd>
+                    <dt>Próxima edición</dt>
+                    <dd>Fecha por definir</dd>
                   </div>
                   <div>
                     <dt>Duración</dt>
-                    <dd>3 días</dd>
+                    <dd>1 semana</dd>
                   </div>
                   <div>
                     <dt>Precio</dt>
-                    <dd>1,000 CUP</dd>
+                    <dd>2,000 CUP</dd>
                   </div>
                 </dl>
                 <button class="btn btn--disabled" type="button" disabled>
-                  Próxima edición a mediados de diciembre
+                  Próxima edición: fecha por definir
                 </button>
               </article>
             </div>

@@ -832,7 +832,17 @@ ul { list-style: none; }
 /* Las dos tarjetas abiertas comparten el mismo tamaño y orden interno */
 .courses--open .card--featured .card__title { font-size: clamp(1.5rem, 2.4vw, 2rem); max-width: none; }
 .courses--open .facts { margin-top: 0; }
-.courses--open .card--featured .btn { margin-top: auto; }
+.courses--open .card--featured .card__actions { margin-top: auto; }
+
+/* Botones de las tarjetas: "Más información" (PDF) + "Inscribirme" */
+.card__actions { display: flex; flex-wrap: wrap; gap: 0.7rem; width: 100%; }
+.card__actions .btn { margin-top: 0; }
+.card--plain .card__actions { margin-top: auto; }
+@media (max-width: 520px) { .card__actions .btn { flex: 1 1 100%; justify-content: center; } }
+.section--dark .card__actions .btn--outline { color: var(--fg); border-color: rgba(255, 255, 255, 0.28); }
+.section--dark .card__actions .btn--outline:hover { border-color: var(--emerald); color: var(--emerald); }
+.card__top { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.badge--edition { background: rgba(255, 255, 255, 0.1); color: var(--fg); }
 
 /* Material de las clases en una sola fila */
 .ticks--row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
