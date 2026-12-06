@@ -7,20 +7,35 @@
     <meta name="description" content="Condiciones de uso del sitio, los servicios y los cursos de Kozei STUDIO." />
     <meta name="theme-color" content="#05140e" />
     <link rel="icon" href="img/favicon.ico" />
+    <link rel="apple-touch-icon" href="img/logo.png" />
     <link rel="canonical" href="https://kozei-studio.vercel.app/terminos.html" />
 
+    <!-- Respaldo: si main.js no carga en 3 s, se muestran todas las secciones -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        setTimeout(function () {
+          if (!root.classList.contains("js-ready")) root.classList.remove("js");
+        }, 3000);
+      })();
+    </script>
+    <noscript><style>.reveal,.card,.b,.step h3,.step p{opacity:1!important;transform:none!important}</style></noscript>
+
+    <!-- Tipografías -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap"
       rel="stylesheet"
     />
 
     <link rel="stylesheet" href="styles.css" />
     <script src="main.js" defer></script>
   </head>
-  <body data-no-consent-prompt>
+  <body class="legal-page" data-no-consent-prompt>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
     <header class="header" id="header">
       <div class="container header__inner">
@@ -30,91 +45,191 @@
           /></span>
           <span class="brand__name">Kozei <span>STUDIO</span></span>
         </a>
-        <a class="btn btn--outline btn--sm" href="index.html">Volver al inicio</a>
+
+        <nav class="nav" id="nav" aria-label="Principal">
+          <a href="index.html#servicios" class="nav__link" data-section="estudio servicios">Servicios</a>
+          <a href="index.html#proceso" class="nav__link" data-section="proceso">Proceso</a>
+          <a href="index.html#cursos" class="nav__link" data-section="cursos">Cursos</a>
+          <a href="index.html#ventajas" class="nav__link" data-section="ventajas">Por qué elegirnos</a>
+          <a href="index.html#contacto" class="nav__link" data-section="faq contacto">Contacto</a>
+        </nav>
+
+        <a
+          class="btn btn--primary btn--sm header__cta"
+          data-wa="Hola, quiero más información sobre los cursos de Kozei STUDIO."
+          href="index.html#contacto"
+          target="_blank"
+          rel="noopener"
+        >
+          <span>Escríbenos</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+          <span></span><span></span>
+        </button>
       </div>
     </header>
 
     <main>
       <section class="legal-hero">
+        <div class="hero__bg" aria-hidden="true">
+          <span class="hero__grid"></span>
+          <span class="glow glow--a"></span>
+          <span class="glow glow--b"></span>
+          <span class="noise"></span>
+        </div>
         <div class="container">
-          <h1>Términos y condiciones.</h1>
-          <p>Las reglas claras para usar el sitio, contratar un servicio o inscribirte en un curso.</p>
-          <p class="legal__updated">Última actualización: 6 de diciembre de 2026</p>
+          <span class="pill reveal"><span class="pill__dot" aria-hidden="true"></span><span class="pill__text">Información legal</span></span>
+          <h1 class="hero__title" data-split>Términos y condiciones.</h1>
+          <p class="hero__lead reveal" style="--d: 0.3s">Las reglas claras para usar el sitio, contratar un servicio o inscribirte en un curso.</p>
+          <p class="legal__updated reveal" style="--d: 0.45s">Última actualización: 6 de diciembre de 2026</p>
         </div>
       </section>
 
-      <section class="section--light legal" id="contenido">
-        <div class="container legal__grid">
-          <nav class="legal__toc" aria-label="En esta página">
-            <strong>En esta página</strong>
-            <ol>
-              <li><a href="#aceptacion">1. Aceptación</a></li>
-              <li><a href="#servicios">2. Servicios de diseño y desarrollo web</a></li>
-              <li><a href="#cursos">3. Cursos online</a></li>
-              <li><a href="#pagos">4. Pagos y devoluciones</a></li>
-              <li><a href="#propiedad">5. Propiedad intelectual</a></li>
-              <li><a href="#uso">6. Uso adecuado</a></li>
-              <li><a href="#responsabilidad">7. Límites de responsabilidad</a></li>
-              <li><a href="#datos">8. Privacidad y cookies</a></li>
-              <li><a href="#cambios">9. Cambios en los términos</a></li>
-              <li><a href="#ley">10. Ley aplicable</a></li>
-            </ol>
-          </nav>
+      <nav class="legal-nav" aria-label="En esta página">
+        <div class="container legal-nav__inner">
+          <a href="#aceptacion">Aceptación</a>
+          <a href="#servicios">Servicios de diseño y desarrollo web</a>
+          <a href="#cursos">Cursos online</a>
+          <a href="#pagos">Pagos y devoluciones</a>
+          <a href="#propiedad">Propiedad intelectual</a>
+          <a href="#uso">Uso adecuado</a>
+          <a href="#responsabilidad">Límites de responsabilidad</a>
+          <a href="#datos">Privacidad y cookies</a>
+          <a href="#cambios">Cambios en los términos</a>
+          <a href="#ley">Ley aplicable</a>
+        </div>
+      </nav>
 
-          <div class="legal__body">
-            <h2 id="aceptacion">1. Aceptación</h2>
-            <p>Al usar este sitio, inscribirte en un curso o contratar un servicio de <strong>Kozei STUDIO</strong> aceptas estos términos y condiciones. Si no estás de acuerdo, te pedimos que no uses el sitio ni los servicios.</p>
-
-            <h2 id="servicios">2. Servicios de diseño y desarrollo web</h2>
-            <p>Ofrecemos diseño gráfico (identidad visual, piezas para redes y estrategia de marca) y desarrollo web (webs informativas, tiendas online y webs a medida).</p>
-            <ul>
-              <li>Los proyectos se cotizan por WhatsApp según lo que necesites. Recibirás una propuesta con el alcance, el precio y los plazos antes de empezar.</li>
-              <li>Los precios de los paquetes de tienda online se publican en USD y son una referencia. El precio final queda fijado en la propuesta que aceptes.</li>
-              <li>El trabajo empieza cuando aceptas la propuesta y se acuerda la forma de pago. Los cambios fuera del alcance acordado pueden tener un costo adicional.</li>
-              <li>Los derechos sobre el trabajo entregado y sus condiciones de uso se indican en cada propuesta.</li>
-            </ul>
-
-            <h2 id="cursos">3. Cursos online</h2>
-            <ul>
-              <li><strong>Inscripción:</strong> se hace desde el formulario del curso, con el pago por Transfermóvil y el envío del comprobante por WhatsApp. Tu lugar queda confirmado cuando verificamos el pago.</li>
-              <li><strong>Precios:</strong> se publican en pesos cubanos (CUP) en la ficha de cada curso y en el formulario de inscripción.</li>
-              <li><strong>Fechas y estado:</strong> las fechas, la duración y si las inscripciones están abiertas pueden cambiar. Te avisaremos por WhatsApp si cambia algo que afecta a tu curso.</li>
-              <li><strong>Contenido:</strong> los cursos incluyen material en PDF y, según el curso, videos, encuentros online y acompañamiento por WhatsApp. Se entrega certificado solo en los cursos que lo indican.</li>
-              <li><strong>Resultados:</strong> ponemos todo de nuestra parte para que aprendas, pero no podemos garantizar un resultado concreto, que depende también de tu práctica.</li>
-            </ul>
-
-            <h2 id="pagos">4. Pagos y devoluciones</h2>
-            <ul>
-              <li>Si <strong>cancelamos</strong> un curso o no podemos impartirlo, te devolvemos el pago completo o, si lo prefieres, lo pasamos a la siguiente edición.</li>
-              <li>Si <strong>no puedes asistir</strong>, escríbenos antes de que empiece el curso y estudiamos tu caso.</li>
-              <li>Una vez iniciado el curso y entregado el material, no se hacen devoluciones, salvo que el problema sea responsabilidad nuestra.</li>
-              <li>Para proyectos de diseño o desarrollo, los pagos, anticipos y devoluciones se rigen por lo acordado en la propuesta.</li>
-            </ul>
-
-            <h2 id="propiedad">5. Propiedad intelectual</h2>
-            <p>Los textos, diseños, logotipos, ilustraciones, materiales de curso, videos y el código de este sitio pertenecen a Kozei STUDIO o se usan con permiso. Al inscribirte obtienes una licencia personal para usar el material del curso.</p>
-            <ul>
-              <li>No puedes copiar, revender, publicar ni compartir el material del curso con otras personas.</li>
-              <li>Puedes usar lo que crees tú durante el curso, como tu logo o tu web, para tu propio proyecto.</li>
-            </ul>
-
-            <h2 id="uso">6. Uso adecuado</h2>
-            <p>Te pedimos usar el sitio de forma lícita y respetuosa. No está permitido intentar acceder sin permiso a sus sistemas, dañar su funcionamiento, suplantar a otras personas o enviarnos información falsa en el formulario de inscripción.</p>
-
-            <h2 id="responsabilidad">7. Límites de responsabilidad</h2>
-            <p>Hacemos lo posible por mantener el sitio disponible y la información actualizada, pero puede haber interrupciones o errores. No nos hacemos responsables de fallos de servicios de terceros como WhatsApp, Transfermóvil o tu conexión a internet, ni de daños que no dependan de nosotros. Esto no limita los derechos que la ley te reconoce.</p>
-
-            <h2 id="datos">8. Privacidad y cookies</h2>
-            <p>Tratamos tus datos según nuestra <a href="privacidad.html">política de privacidad</a> y usamos cookies según la <a href="cookies.html">política de cookies</a>.</p>
-
-            <h2 id="cambios">9. Cambios en los términos</h2>
-            <p>Podemos modificar estos términos cuando sea necesario. La versión vigente es la publicada en esta página, con su fecha de actualización. Los cambios no afectan a las inscripciones ya confirmadas.</p>
-
-            <h2 id="ley">10. Ley aplicable</h2>
-            <p>Estos términos se rigen por las leyes de la República de Cuba. Si surge una diferencia, intentaremos resolverla primero hablando contigo.</p>
-            <div class="legal__actions">
-              <a class="btn btn--outline btn--sm" data-wa="Hola, tengo una consulta sobre los términos y condiciones de Kozei STUDIO." href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-            </div>
+      <section class="section section--light lsec" id="aceptacion">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <span class="lsec__num reveal">01</span>
+            <h2 class="section__title" data-split>Aceptación</h2>
+          </div>
+          <div class="lsec__body">
+          <p class="reveal lsec__lead">Al usar este sitio, inscribirte en un curso o contratar un servicio de <strong>Kozei STUDIO</strong> aceptas estos términos y condiciones. Si no estás de acuerdo, te pedimos que no uses el sitio ni los servicios.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section section--dark lsec" id="servicios">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <span class="lsec__num reveal">02</span>
+            <h2 class="section__title" data-split>Servicios de diseño y desarrollo web</h2>
+          </div>
+          <div class="lsec__body">
+          <p class="reveal lsec__lead">Ofrecemos diseño gráfico (identidad visual, piezas para redes y estrategia de marca) y desarrollo web (webs informativas, tiendas online y webs a medida).</p>
+          <ul class="legal-list">
+            <li class="legal-item reveal" style="--d:0.00s">Los proyectos se cotizan por WhatsApp según lo que necesites. Recibirás una propuesta con el alcance, el precio y los plazos antes de empezar.</li>
+            <li class="legal-item reveal" style="--d:0.07s">Los precios de los paquetes de tienda online se publican en USD y son una referencia. El precio final queda fijado en la propuesta que aceptes.</li>
+            <li class="legal-item reveal" style="--d:0.14s">El trabajo empieza cuando aceptas la propuesta y se acuerda la forma de pago. Los cambios fuera del alcance acordado pueden tener un costo adicional.</li>
+            <li class="legal-item reveal" style="--d:0.21s">Los derechos sobre el trabajo entregado y sus condiciones de uso se indican en cada propuesta.</li>
+          </ul>
+          </div>
+        </div>
+      </section>
+      <section class="section section--light lsec" id="cursos">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <span class="lsec__num reveal">03</span>
+            <h2 class="section__title" data-split>Cursos online</h2>
+          </div>
+          <div class="lsec__body">
+          <ul class="legal-list">
+            <li class="legal-item reveal legal-item--titled" style="--d:0.00s"><strong>Inscripción</strong>Se hace desde el formulario del curso, con el pago por Transfermóvil y el envío del comprobante por WhatsApp. Tu lugar queda confirmado cuando verificamos el pago.</li>
+            <li class="legal-item reveal legal-item--titled" style="--d:0.07s"><strong>Precios</strong>Se publican en pesos cubanos (CUP) en la ficha de cada curso y en el formulario de inscripción.</li>
+            <li class="legal-item reveal legal-item--titled" style="--d:0.14s"><strong>Fechas y estado</strong>Las fechas, la duración y si las inscripciones están abiertas pueden cambiar. Te avisaremos por WhatsApp si cambia algo que afecta a tu curso.</li>
+            <li class="legal-item reveal legal-item--titled" style="--d:0.21s"><strong>Contenido</strong>Los cursos incluyen material en PDF y, según el curso, videos, encuentros online y acompañamiento por WhatsApp. Se entrega certificado solo en los cursos que lo indican.</li>
+            <li class="legal-item reveal legal-item--titled" style="--d:0.28s"><strong>Resultados</strong>Ponemos todo de nuestra parte para que aprendas, pero no podemos garantizar un resultado concreto, que depende también de tu práctica.</li>
+          </ul>
+          </div>
+        </div>
+      </section>
+      <section class="section section--dark lsec" id="pagos">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <span class="lsec__num reveal">04</span>
+            <h2 class="section__title" data-split>Pagos y devoluciones</h2>
+          </div>
+          <div class="lsec__body">
+          <ul class="legal-list">
+            <li class="legal-item reveal" style="--d:0.00s">Si <strong>cancelamos</strong> un curso o no podemos impartirlo, te devolvemos el pago completo o, si lo prefieres, lo pasamos a la siguiente edición.</li>
+            <li class="legal-item reveal" style="--d:0.07s">Si <strong>no puedes asistir</strong>, escríbenos antes de que empiece el curso y estudiamos tu caso.</li>
+            <li class="legal-item reveal" style="--d:0.14s">Una vez iniciado el curso y entregado el material, no se hacen devoluciones, salvo que el problema sea responsabilidad nuestra.</li>
+            <li class="legal-item reveal" style="--d:0.21s">Para proyectos de diseño o desarrollo, los pagos, anticipos y devoluciones se rigen por lo acordado en la propuesta.</li>
+          </ul>
+          </div>
+        </div>
+      </section>
+      <section class="section section--light lsec" id="propiedad">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <span class="lsec__num reveal">05</span>
+            <h2 class="section__title" data-split>Propiedad intelectual</h2>
+          </div>
+          <div class="lsec__body">
+          <p class="reveal lsec__lead">Los textos, diseños, logotipos, ilustraciones, materiales de curso, videos y el código de este sitio pertenecen a Kozei STUDIO o se usan con permiso. Al inscribirte obtienes una licencia personal para usar el material del curso.</p>
+          <ul class="legal-list">
+            <li class="legal-item reveal" style="--d:0.00s">No puedes copiar, revender, publicar ni compartir el material del curso con otras personas.</li>
+            <li class="legal-item reveal" style="--d:0.07s">Puedes usar lo que crees tú durante el curso, como tu logo o tu web, para tu propio proyecto.</li>
+          </ul>
+          </div>
+        </div>
+      </section>
+      <section class="section section--dark lsec" id="uso">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <span class="lsec__num reveal">06</span>
+            <h2 class="section__title" data-split>Uso adecuado</h2>
+          </div>
+          <div class="lsec__body">
+          <p class="reveal lsec__lead">Te pedimos usar el sitio de forma lícita y respetuosa. No está permitido intentar acceder sin permiso a sus sistemas, dañar su funcionamiento, suplantar a otras personas o enviarnos información falsa en el formulario de inscripción.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section section--light lsec" id="responsabilidad">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <span class="lsec__num reveal">07</span>
+            <h2 class="section__title" data-split>Límites de responsabilidad</h2>
+          </div>
+          <div class="lsec__body">
+          <p class="reveal lsec__lead">Hacemos lo posible por mantener el sitio disponible y la información actualizada, pero puede haber interrupciones o errores. No nos hacemos responsables de fallos de servicios de terceros como WhatsApp, Transfermóvil o tu conexión a internet, ni de daños que no dependan de nosotros. Esto no limita los derechos que la ley te reconoce.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section section--dark lsec" id="datos">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <span class="lsec__num reveal">08</span>
+            <h2 class="section__title" data-split>Privacidad y cookies</h2>
+          </div>
+          <div class="lsec__body">
+          <p class="reveal lsec__lead">Tratamos tus datos según nuestra <a href="privacidad.html">política de privacidad</a> y usamos cookies según la <a href="cookies.html">política de cookies</a>.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section section--light lsec" id="cambios">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <span class="lsec__num reveal">09</span>
+            <h2 class="section__title" data-split>Cambios en los términos</h2>
+          </div>
+          <div class="lsec__body">
+          <p class="reveal lsec__lead">Podemos modificar estos términos cuando sea necesario. La versión vigente es la publicada en esta página, con su fecha de actualización. Los cambios no afectan a las inscripciones ya confirmadas.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section section--dark lsec" id="ley">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <span class="lsec__num reveal">10</span>
+            <h2 class="section__title" data-split>Ley aplicable</h2>
+          </div>
+          <div class="lsec__body">
+          <p class="reveal lsec__lead">Estos términos se rigen por las leyes de la República de Cuba. Si surge una diferencia, intentaremos resolverla primero hablando contigo.</p>
+          <div class="legal-actions reveal"><a class="btn btn--outline btn--sm" data-wa="Hola, tengo una consulta sobre los términos y condiciones de Kozei STUDIO." href="#" rel="noopener" target="_blank">Escribir por WhatsApp</a></div>
           </div>
         </div>
       </section>
@@ -122,6 +237,49 @@
 
     <footer class="footer">
       <div class="container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a href="index.html" class="brand" aria-label="Kozei STUDIO, ir al inicio">
+              <span class="brand__mark"
+                ><img src="img/logo.png" alt="" width="40" height="40"
+              /></span>
+              <span class="brand__name">Kozei <span>STUDIO</span></span>
+            </a>
+            <p>
+              Estudio de diseño gráfico y desarrollo web con base en Cuba.
+              Cursos prácticos para emprendedores y creadores.
+            </p>
+            <a
+              class="btn btn--outline btn--sm"
+              data-wa="Hola, quiero más información sobre los cursos de Kozei STUDIO."
+              href="index.html#contacto"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="icon" data-icon="chat"></span>
+              <span>Escríbenos por WhatsApp</span>
+            </a>
+          </div>
+
+          <nav class="footer__col" aria-label="Explorar">
+            <h4>Explorar</h4>
+            <a href="index.html">Inicio</a>
+            <a href="index.html#servicios">Servicios</a>
+            <a href="index.html#proceso">Proceso</a>
+            <a href="index.html#cursos">Cursos</a>
+            <a href="index.html#ventajas">Por qué elegirnos</a>
+            <a href="index.html#contacto">Contacto</a>
+          </nav>
+
+          <nav class="footer__col" aria-label="Servicios">
+            <h4>Servicios</h4>
+            <a href="index.html#servicios">Web informativa</a>
+            <a href="index.html#planes">Tienda online</a>
+            <a href="index.html#servicios">Web a medida</a>
+            <a href="index.html#cursos">Cursos</a>
+          </nav>
+        </div>
+
         <div class="footer__bottom">
           <p>© <span id="year">2026</span> Kozei STUDIO. Diseño gráfico y desarrollo web.</p>
           <nav class="footer__legal" aria-label="Información legal">
@@ -137,5 +295,29 @@
         </div>
       </div>
     </footer>
+    <script>
+      /* Marca en el índice la sección que cruza el centro de la pantalla */
+      (function () {
+        var links = [].slice.call(document.querySelectorAll(".legal-nav a"));
+        if (!links.length || !("IntersectionObserver" in window)) return;
+        var bar = document.querySelector(".legal-nav__inner");
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            if (e.target.classList.contains("legal-hero")) {
+              links.forEach(function (a) { a.classList.remove("is-active"); });
+              if (bar) bar.scrollTo({ left: 0, behavior: "smooth" });
+              return;
+            }
+            links.forEach(function (a) {
+              var on = a.getAttribute("href") === "#" + e.target.id;
+              a.classList.toggle("is-active", on);
+              if (on && bar) bar.scrollTo({ left: a.offsetLeft - 24, behavior: "smooth" });
+            });
+          });
+        }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+        document.querySelectorAll(".legal-hero, .lsec").forEach(function (s) { io.observe(s); });
+      })();
+    </script>
   </body>
 </html>

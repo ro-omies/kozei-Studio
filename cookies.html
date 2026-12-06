@@ -7,20 +7,35 @@
     <meta name="description" content="Qué cookies y tecnologías similares usa el sitio de Kozei STUDIO y cómo gestionarlas." />
     <meta name="theme-color" content="#05140e" />
     <link rel="icon" href="img/favicon.ico" />
+    <link rel="apple-touch-icon" href="img/logo.png" />
     <link rel="canonical" href="https://kozei-studio.vercel.app/cookies.html" />
 
+    <!-- Respaldo: si main.js no carga en 3 s, se muestran todas las secciones -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        setTimeout(function () {
+          if (!root.classList.contains("js-ready")) root.classList.remove("js");
+        }, 3000);
+      })();
+    </script>
+    <noscript><style>.reveal,.card,.b,.step h3,.step p{opacity:1!important;transform:none!important}</style></noscript>
+
+    <!-- Tipografías -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap"
       rel="stylesheet"
     />
 
     <link rel="stylesheet" href="styles.css" />
     <script src="main.js" defer></script>
   </head>
-  <body data-no-consent-prompt>
+  <body class="legal-page" data-no-consent-prompt>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
     <header class="header" id="header">
       <div class="container header__inner">
@@ -30,84 +45,141 @@
           /></span>
           <span class="brand__name">Kozei <span>STUDIO</span></span>
         </a>
-        <a class="btn btn--outline btn--sm" href="index.html">Volver al inicio</a>
+
+        <nav class="nav" id="nav" aria-label="Principal">
+          <a href="index.html#servicios" class="nav__link" data-section="estudio servicios">Servicios</a>
+          <a href="index.html#proceso" class="nav__link" data-section="proceso">Proceso</a>
+          <a href="index.html#cursos" class="nav__link" data-section="cursos">Cursos</a>
+          <a href="index.html#ventajas" class="nav__link" data-section="ventajas">Por qué elegirnos</a>
+          <a href="index.html#contacto" class="nav__link" data-section="faq contacto">Contacto</a>
+        </nav>
+
+        <a
+          class="btn btn--primary btn--sm header__cta"
+          data-wa="Hola, quiero más información sobre los cursos de Kozei STUDIO."
+          href="index.html#contacto"
+          target="_blank"
+          rel="noopener"
+        >
+          <span>Escríbenos</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+          <span></span><span></span>
+        </button>
       </div>
     </header>
 
     <main>
       <section class="legal-hero">
+        <div class="hero__bg" aria-hidden="true">
+          <span class="hero__grid"></span>
+          <span class="glow glow--a"></span>
+          <span class="glow glow--b"></span>
+          <span class="noise"></span>
+        </div>
         <div class="container">
-          <h1>Política de cookies.</h1>
-          <p>Qué guarda este sitio en tu navegador y cómo puedes decidirlo.</p>
-          <p class="legal__updated">Última actualización: 6 de diciembre de 2026</p>
+          <span class="pill reveal"><span class="pill__dot" aria-hidden="true"></span><span class="pill__text">Información legal</span></span>
+          <h1 class="hero__title" data-split>Política de cookies.</h1>
+          <p class="hero__lead reveal" style="--d: 0.3s">Qué guarda este sitio en tu navegador y cómo puedes decidirlo.</p>
+          <p class="legal__updated reveal" style="--d: 0.45s">Última actualización: 6 de diciembre de 2026</p>
         </div>
       </section>
 
-      <section class="section--light legal" id="contenido">
-        <div class="container legal__grid">
-          <nav class="legal__toc" aria-label="En esta página">
-            <strong>En esta página</strong>
-            <ol>
-              <li><a href="#que-son">1. Qué son las cookies</a></li>
-              <li><a href="#que-usamos">2. Qué usamos</a></li>
-              <li><a href="#no-usamos">3. Lo que no usamos</a></li>
-              <li><a href="#gestionar">4. Cómo gestionar tu elección</a></li>
-              <li><a href="#mas">5. Más información y cambios</a></li>
-            </ol>
-          </nav>
+      <nav class="legal-nav" aria-label="En esta página">
+        <div class="container legal-nav__inner">
+          <a href="#que-son">Qué son las cookies</a>
+          <a href="#que-usamos">Qué usamos</a>
+          <a href="#no-usamos">Lo que no usamos</a>
+          <a href="#gestionar">Cómo gestionar tu elección</a>
+          <a href="#mas">Más información y cambios</a>
+        </div>
+      </nav>
 
-          <div class="legal__body">
-            <h2 id="que-son">1. Qué son las cookies</h2>
-            <p>Las cookies son pequeños archivos que un sitio guarda en tu navegador. Otras tecnologías, como el almacenamiento local, cumplen una función parecida. Se usan para recordar tus preferencias o para medir cómo se usa un sitio.</p>
-            <div class="legal__note">
-              <p><strong>En resumen:</strong> este sitio no usa cookies publicitarias ni de seguimiento. Solo guarda tu elección sobre esta página y, si lo aceptas, mide las visitas con una analítica sin cookies.</p>
-            </div>
-
-            <h2 id="que-usamos">2. Qué usamos</h2>
-            <div class="legal__scroll">
-              <table>
-                <thead>
-                  <tr><th>Nombre</th><th>Para qué sirve</th><th>Tipo</th><th>Duración</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>kozei-consent</code></td>
-                    <td>Recuerda tu elección sobre la analítica para no preguntártelo en cada visita. Se guarda en el almacenamiento local de tu navegador.</td>
-                    <td>Necesario, propio</td>
-                    <td>Hasta que lo borres o cambies tu elección</td>
-                  </tr>
-                  <tr>
-                    <td>Vercel Web Analytics</td>
-                    <td>Cuenta visitas y páginas vistas de forma agregada, sin cookies y sin seguirte entre sitios. Solo se carga si pulsas «Aceptar analítica».</td>
-                    <td>Analítica, de terceros</td>
-                    <td>No guarda cookies</td>
-                  </tr>
-                  <tr>
-                    <td>Google Fonts</td>
-                    <td>Carga las tipografías del sitio. Tu navegador las pide a servidores de Google, que reciben tu dirección IP. Es necesario para ver el diseño como está pensado.</td>
-                    <td>Necesario, de terceros</td>
-                    <td>Según la caché de tu navegador</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h2 id="no-usamos">3. Lo que no usamos</h2>
-            <ul>
-              <li>Cookies publicitarias ni de remarketing.</li>
-              <li>Píxeles de seguimiento de redes sociales.</li>
-              <li>Perfiles de usuario ni venta de datos de navegación.</li>
-            </ul>
-            <p>Los botones de WhatsApp son enlaces normales: solo se conecta con WhatsApp cuando los pulsas.</p>
-
-            <h2 id="gestionar">4. Cómo gestionar tu elección</h2>
-            <p>Puedes cambiar tu elección cuando quieras con el botón de abajo o con el enlace «Gestionar cookies» del pie de cada página. También puedes borrar los datos del sitio o bloquear cookies desde los ajustes de tu navegador.</p>
-            <div class="legal__actions">
-              <button class="btn btn--primary btn--sm" type="button" data-cookie-settings><span>Cambiar mi elección</span></button>
-            </div>
-
-            <h2 id="mas">5. Más información y cambios</h2>
-            <p>Si cambiamos las herramientas que usa el sitio, actualizaremos esta página y volveremos a pedirte tu elección cuando haga falta. Para saber cómo tratamos tus datos, consulta la <a href="privacidad.html">política de privacidad</a>.</p>
+      <section class="section section--light lsec" id="que-son">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <span class="lsec__num reveal">01</span>
+            <h2 class="section__title" data-split>Qué son las cookies</h2>
+          </div>
+          <div class="lsec__body">
+          <p class="reveal lsec__lead">Las cookies son pequeños archivos que un sitio guarda en tu navegador. Otras tecnologías, como el almacenamiento local, cumplen una función parecida. Se usan para recordar tus preferencias o para medir cómo se usa un sitio.</p>
+          <div class="legal-note reveal"><p><strong>En resumen:</strong> este sitio no usa cookies publicitarias ni de seguimiento. Solo guarda tu elección sobre esta página y, si lo aceptas, mide las visitas con una analítica sin cookies.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="section section--dark lsec" id="que-usamos">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <span class="lsec__num reveal">02</span>
+            <h2 class="section__title" data-split>Qué usamos</h2>
+          </div>
+          <div class="lsec__body">
+          <div class="legal-cards">
+            <article class="legal-card reveal" style="--d:0.00s">
+              <h3><code>kozei-consent</code></h3>
+              <p>Recuerda tu elección sobre la analítica para no preguntártelo en cada visita. Se guarda en el almacenamiento local de tu navegador.</p>
+              <dl class="legal-card__meta">
+                <div><dt>Tipo</dt><dd>Necesario, propio</dd></div>
+                <div><dt>Duración</dt><dd>Hasta que lo borres o cambies tu elección</dd></div>
+              </dl>
+            </article>
+            <article class="legal-card reveal" style="--d:0.10s">
+              <h3><span>Vercel Web Analytics</span></h3>
+              <p>Cuenta visitas y páginas vistas de forma agregada, sin cookies y sin seguirte entre sitios. Solo se carga si pulsas «Aceptar analítica».</p>
+              <dl class="legal-card__meta">
+                <div><dt>Tipo</dt><dd>Analítica, de terceros</dd></div>
+                <div><dt>Duración</dt><dd>No guarda cookies</dd></div>
+              </dl>
+            </article>
+            <article class="legal-card reveal" style="--d:0.20s">
+              <h3><span>Google Fonts</span></h3>
+              <p>Carga las tipografías del sitio. Tu navegador las pide a servidores de Google, que reciben tu dirección IP. Es necesario para ver el diseño como está pensado.</p>
+              <dl class="legal-card__meta">
+                <div><dt>Tipo</dt><dd>Necesario, de terceros</dd></div>
+                <div><dt>Duración</dt><dd>Según la caché de tu navegador</dd></div>
+              </dl>
+            </article>
+          </div>
+          </div>
+        </div>
+      </section>
+      <section class="section section--light lsec" id="no-usamos">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <span class="lsec__num reveal">03</span>
+            <h2 class="section__title" data-split>Lo que no usamos</h2>
+          </div>
+          <div class="lsec__body">
+          <ul class="legal-list">
+            <li class="legal-item reveal" style="--d:0.00s">Cookies publicitarias ni de remarketing.</li>
+            <li class="legal-item reveal" style="--d:0.07s">Píxeles de seguimiento de redes sociales.</li>
+            <li class="legal-item reveal" style="--d:0.14s">Perfiles de usuario ni venta de datos de navegación.</li>
+          </ul>
+          <p class="reveal lsec__lead">Los botones de WhatsApp son enlaces normales: solo se conecta con WhatsApp cuando los pulsas.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section section--dark lsec" id="gestionar">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <span class="lsec__num reveal">04</span>
+            <h2 class="section__title" data-split>Cómo gestionar tu elección</h2>
+          </div>
+          <div class="lsec__body">
+          <p class="reveal lsec__lead">Puedes cambiar tu elección cuando quieras con el botón de abajo o con el enlace «Gestionar cookies» del pie de cada página. También puedes borrar los datos del sitio o bloquear cookies desde los ajustes de tu navegador.</p>
+          <div class="legal-actions reveal"><button class="btn btn--primary btn--sm" data-cookie-settings="" type="button"><span>Cambiar mi elección</span></button></div>
+          </div>
+        </div>
+      </section>
+      <section class="section section--light lsec" id="mas">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <span class="lsec__num reveal">05</span>
+            <h2 class="section__title" data-split>Más información y cambios</h2>
+          </div>
+          <div class="lsec__body">
+          <p class="reveal lsec__lead">Si cambiamos las herramientas que usa el sitio, actualizaremos esta página y volveremos a pedirte tu elección cuando haga falta. Para saber cómo tratamos tus datos, consulta la <a href="privacidad.html">política de privacidad</a>.</p>
           </div>
         </div>
       </section>
@@ -115,6 +187,49 @@
 
     <footer class="footer">
       <div class="container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a href="index.html" class="brand" aria-label="Kozei STUDIO, ir al inicio">
+              <span class="brand__mark"
+                ><img src="img/logo.png" alt="" width="40" height="40"
+              /></span>
+              <span class="brand__name">Kozei <span>STUDIO</span></span>
+            </a>
+            <p>
+              Estudio de diseño gráfico y desarrollo web con base en Cuba.
+              Cursos prácticos para emprendedores y creadores.
+            </p>
+            <a
+              class="btn btn--outline btn--sm"
+              data-wa="Hola, quiero más información sobre los cursos de Kozei STUDIO."
+              href="index.html#contacto"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="icon" data-icon="chat"></span>
+              <span>Escríbenos por WhatsApp</span>
+            </a>
+          </div>
+
+          <nav class="footer__col" aria-label="Explorar">
+            <h4>Explorar</h4>
+            <a href="index.html">Inicio</a>
+            <a href="index.html#servicios">Servicios</a>
+            <a href="index.html#proceso">Proceso</a>
+            <a href="index.html#cursos">Cursos</a>
+            <a href="index.html#ventajas">Por qué elegirnos</a>
+            <a href="index.html#contacto">Contacto</a>
+          </nav>
+
+          <nav class="footer__col" aria-label="Servicios">
+            <h4>Servicios</h4>
+            <a href="index.html#servicios">Web informativa</a>
+            <a href="index.html#planes">Tienda online</a>
+            <a href="index.html#servicios">Web a medida</a>
+            <a href="index.html#cursos">Cursos</a>
+          </nav>
+        </div>
+
         <div class="footer__bottom">
           <p>© <span id="year">2026</span> Kozei STUDIO. Diseño gráfico y desarrollo web.</p>
           <nav class="footer__legal" aria-label="Información legal">
@@ -130,5 +245,29 @@
         </div>
       </div>
     </footer>
+    <script>
+      /* Marca en el índice la sección que cruza el centro de la pantalla */
+      (function () {
+        var links = [].slice.call(document.querySelectorAll(".legal-nav a"));
+        if (!links.length || !("IntersectionObserver" in window)) return;
+        var bar = document.querySelector(".legal-nav__inner");
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            if (e.target.classList.contains("legal-hero")) {
+              links.forEach(function (a) { a.classList.remove("is-active"); });
+              if (bar) bar.scrollTo({ left: 0, behavior: "smooth" });
+              return;
+            }
+            links.forEach(function (a) {
+              var on = a.getAttribute("href") === "#" + e.target.id;
+              a.classList.toggle("is-active", on);
+              if (on && bar) bar.scrollTo({ left: a.offsetLeft - 24, behavior: "smooth" });
+            });
+          });
+        }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+        document.querySelectorAll(".legal-hero, .lsec").forEach(function (s) { io.observe(s); });
+      })();
+    </script>
   </body>
 </html>
