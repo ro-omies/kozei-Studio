@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sitio en mantenimiento | Kozei STUDIO</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#05140e" />
+    <link rel="icon" href="img/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body data-no-consent-prompt>
+    <header class="header" id="header">
+      <div class="container header__inner">
+        <a href="index.html" class="brand" aria-label="Kozei STUDIO, ir al inicio">
+          <span class="brand__mark"><img src="img/logo.png" alt="" width="40" height="40" /></span>
+          <span class="brand__name">Kozei <span>STUDIO</span></span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="status" data-status-page>
+        <div class="container status__inner">
+          <div class="status__text">
+            <p class="pill"><span class="pill__dot"></span>Mantenimiento en curso</p>
+            <h1 class="status__title">Estamos mejorando la web.</h1>
+            <p class="status__lead">Volvemos en un rato. Si necesitas algo urgente, escríbenos por WhatsApp y te respondemos.</p>
+            <div class="status__actions">
+              <a class="btn btn--primary" href="https://wa.me/5353850111" target="_blank" rel="noopener"><span>Escribir por WhatsApp</span><span class="btn__icon" data-icon="arrow"></span></a>
+              <a class="btn btn--outline" href="index.html">Reintentar</a>
+            </div>
+          </div>
+
+          <div class="status__visual">
+            <div class="stage" id="stage">
+              <div class="layer" style="--depth: 8" aria-hidden="true">
+                <span class="arch"></span>
+                <span class="status__gear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+              </div>
+              <div class="layer" style="--depth: 18">
+                <div class="cat-box" id="catBox">
+                  <img class="mascot" id="mascot" src="img/cat.png" alt="Mascota de Kozei STUDIO" />
+                </div>
+              </div>
+              <div class="layer" style="--depth: 30">
+                <button class="bubble is-pop" id="bubble" type="button" aria-live="polite" aria-label="Cambiar el mensaje de la mascota" data-messages='["Estamos afinando detalles.", "Vuelvo en un rato, ¡miau!", "Mientras, escríbenos por WhatsApp.", "Ya casi está."]'>
+                  <span id="bubbleText">Estamos afinando detalles.</span>
+                </button>
+                <span class="bubble-tag bubble-tag--hot bubble-tag--1" aria-hidden="true">Mantenimiento</span>
+                <span class="bubble-tag bubble-tag--left bubble-tag--2" aria-hidden="true">Ajustando tuercas…</span>
+                <span class="bubble-tag bubble-tag--hot bubble-tag--3" aria-hidden="true">¡Volvemos pronto!</span>
+                <span class="bubble-tag bubble-tag--left bubble-tag--4" aria-hidden="true">¡Ya casi!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__bottom">
+          <p>© <span id="year">2026</span> Kozei STUDIO. Diseño gráfico y desarrollo web.</p>
+          <nav class="footer__legal" aria-label="Información legal">
+            <a href="terminos.html">Términos y condiciones</a>
+            <a href="privacidad.html">Privacidad</a>
+            <a href="cookies.html">Cookies</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

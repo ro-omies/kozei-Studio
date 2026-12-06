@@ -1013,13 +1013,82 @@ html:not(.js) .menu-toggle { display: none; }
   html:not(.js) .nav { position: static; opacity: 1; transform: none; pointer-events: auto; flex-wrap: wrap; }
 }
 
-/* ---------- Página 404 ---------- */
-.notfound { min-height: 100svh; display: grid; align-items: center; padding: calc(var(--header-h) + 2rem) 0 3rem; position: relative; isolation: isolate; }
-.notfound::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(80% 70% at 20% 10%, #0c2e21 0%, var(--bg) 70%); }
-.notfound__code { font-family: var(--font-display); font-weight: 700; font-size: clamp(5rem, 20vw, 11rem); line-height: 0.9; letter-spacing: -0.06em; color: var(--emerald); }
-.notfound h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.8rem, 4.5vw, 3rem); letter-spacing: -0.035em; line-height: 1.05; margin-top: 0.5rem; }
-.notfound p:not(.notfound__code) { margin-top: 1rem; color: var(--fg-muted); max-width: 32rem; }
-.notfound__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+/* ---------- Páginas de estado: 404 y mantenimiento ----------
+   Misma mascota del inicio (img/cat.png) sobre su arco de color.
+   Móvil: mascota arriba y texto debajo. Escritorio: texto y mascota en dos columnas. */
+.status { min-height: 100svh; display: grid; align-items: center; position: relative; isolation: isolate; overflow: hidden; padding: calc(var(--header-h) + 1.5rem) 0 3rem; }
+.status::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(90% 70% at 15% 0%, #0c2e21 0%, var(--bg) 65%); }
+.status::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.45;
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(70% 70% at 70% 45%, #000 15%, transparent 72%);
+          mask-image: radial-gradient(70% 70% at 70% 45%, #000 15%, transparent 72%);
+}
+.status__inner { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+.status__visual { order: -1; }
+.status__visual .stage { width: min(100%, 340px); container-type: inline-size; }
+
+/* Número o engranaje dentro del arco, detrás de la mascota */
+.status__code { position: absolute; left: 0; right: 0; top: 20%; text-align: center; pointer-events: none; font-family: var(--font-display); font-weight: 700; font-size: 6rem; font-size: 31cqw; line-height: 0.9; letter-spacing: -0.06em; color: rgba(7, 36, 26, 0.2); }
+.status__gear { position: absolute; left: 50%; top: 14%; width: 62%; aspect-ratio: 1; margin-left: -31%; pointer-events: none; color: rgba(7, 36, 26, 0.22); animation: spin 40s linear infinite; }
+.status__gear svg { width: 100%; height: 100%; }
+
+.status__title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 5.2vw, 3.8rem); line-height: 1.02; letter-spacing: -0.04em; max-width: 14ch; }
+.status__lead { margin-top: 1.25rem; max-width: 30rem; color: var(--fg-muted); font-size: clamp(1rem, 1.6vw, 1.12rem); }
+.status__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.status .pill { margin-bottom: 1.25rem; }
+
+@media (min-width: 900px) {
+  .status__inner { grid-template-columns: 1.1fr 0.9fr; gap: 4rem; }
+  .status__visual { order: 0; }
+  .status__visual .stage { width: min(100%, 460px); }
+}
+/* Variante centrada (404): todo en una sola columna, al centro */
+.status--center .status__inner { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 2rem; }
+.status--center .status__visual { order: -1; width: min(100%, 380px); }
+.status--center .status__visual .stage { width: 100%; }
+.status--center .status__title { max-width: 18ch; margin-inline: auto; }
+.status--center .status__lead { margin-inline: auto; }
+.status--center .status__actions { justify-content: center; }
+
+/* Variante de alerta (404): rojo, pulso y número que parpadea */
+.status--alert .stage { --brand: #ff4d3d; --brand-2: #ffc4ba; }
+.status--alert::before { background: radial-gradient(90% 70% at 50% 0%, #3a1410 0%, var(--bg) 65%); }
+.status--alert .status__code { color: rgba(60, 8, 4, 0.3); animation: alert-blink 1.4s steps(1, end) infinite; }
+.status--alert .status__title { color: #fff; }
+.pill--alert { border-color: rgba(255, 77, 61, 0.55); background: rgba(255, 77, 61, 0.12); color: #ffb3aa; font-weight: 600; }
+.pill--alert .pill__dot { background: #ff4d3d; animation: pulse-alert 1.2s infinite; }
+@keyframes pulse-alert { 0% { box-shadow: 0 0 0 0 rgba(255, 77, 61, 0.7); } 70%, 100% { box-shadow: 0 0 0 10px rgba(255, 77, 61, 0); } }
+@keyframes alert-blink { 50% { color: rgba(60, 8, 4, 0.55); } }
+.status--alert .btn--primary { background: #ff4d3d; color: #fff; }
+.status--alert .btn--primary:hover { background: #ff7566; }
+.status--alert .btn--primary .btn__icon { background: #fff; color: #c8281a; }
+.status--alert .btn--outline:hover { border-color: #ff4d3d; color: #ffb3aa; }
+
+/* Burbujas de aviso extra alrededor de la mascota (404) */
+.bubble-tag {
+  position: absolute; max-width: 9rem; padding: 0.4rem 0.8rem; border-radius: 16px 16px 4px 16px;
+  background: #fff; color: #b3200f; text-align: center; pointer-events: none;
+  font-family: "Caveat", "Bricolage Grotesque", cursive; font-weight: 600; font-size: 1.15rem; line-height: 1.1;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.65);
+  transform: rotate(var(--r, 0deg));
+  animation: tag-in 0.5s var(--ease) var(--d, 0s) both, tag-wobble 2.2s ease-in-out calc(var(--d, 0s) + 0.5s) infinite;
+}
+.bubble-tag--hot { background: #ff4d3d; color: #fff; }
+.bubble-tag--left { border-radius: 16px 16px 16px 4px; }
+.bubble-tag--1 { --r: 6deg; --d: 0.5s; right: -3%; top: 8%; }
+.bubble-tag--2 { --r: -5deg; --d: 1s; left: -4%; top: 42%; }
+.bubble-tag--3 { --r: 4deg; --d: 1.5s; right: -5%; top: 48%; }
+.bubble-tag--4 { --r: -3deg; --d: 2s; left: 2%; bottom: 7%; }
+@keyframes tag-in { from { opacity: 0; transform: translateY(10px) scale(0.6) rotate(var(--r, 0deg)); } to { opacity: 1; transform: rotate(var(--r, 0deg)); } }
+@keyframes tag-wobble { 50% { rotate: 2.5deg; } }
+
+/* Burbujas de la página de mantenimiento: en verde, sin tono de alarma */
+.status:not(.status--alert) .bubble-tag { color: var(--ink); }
+.status:not(.status--alert) .bubble-tag--hot { background: var(--emerald); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) { .status__gear { animation: none !important; } }
 
 
 /* ==========================================================

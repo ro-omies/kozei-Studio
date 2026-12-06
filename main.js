@@ -12,6 +12,7 @@
    9. Enlaces de WhatsApp
    10. Inscripción a cursos (inscripcion.html)
    11. Privacidad, cookies y enlaces legales
+   12. Páginas de estado (404 y mantenimiento)
    ========================================================== */
 
 (() => {
@@ -405,6 +406,50 @@
   // Año actual en el pie de página
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------- 12. Páginas de estado (404 y mantenimiento) ---------- */
+  // La mascota de estas páginas cambia de mensaje al tocarla o al tocar el globo.
+  // Los mensajes vienen del atributo data-messages del globo (lista JSON).
+  const statusPage = $("[data-status-page]");
+  if (statusPage) {
+    const sMascot = $("#mascot", statusPage);
+    const sCatBox = $("#catBox", statusPage);
+    const sBubble = $("#bubble", statusPage);
+    const sText = $("#bubbleText", statusPage);
+
+    // Si img/cat.png no carga, se muestra la "K" de respaldo
+    if (sMascot) {
+      const fallback = () => {
+        const box = document.createElement("div");
+        box.className = "mascot-fallback";
+        box.innerHTML = ICONS.logo;
+        sMascot.replaceWith(box);
+      };
+      if (sMascot.complete && sMascot.naturalWidth === 0) fallback();
+      else sMascot.addEventListener("error", fallback, { once: true });
+    }
+
+    let sMessages = [];
+    try { sMessages = JSON.parse(sBubble?.dataset.messages || "[]"); } catch (_) { sMessages = []; }
+    let sIndex = 0;
+
+    const nextStatusMessage = () => {
+      if (sMessages.length > 1 && sText) {
+        sIndex = (sIndex + 1) % sMessages.length;
+        sText.textContent = sMessages[sIndex];
+        sBubble.classList.remove("is-pop");
+        void sBubble.offsetWidth; // reinicia la animación
+        sBubble.classList.add("is-pop");
+      }
+      if (sCatBox && !CONFIG.reducedMotion) {
+        sCatBox.classList.remove("is-hop");
+        void sCatBox.offsetWidth;
+        sCatBox.classList.add("is-hop");
+      }
+    };
+    if (sBubble) sBubble.addEventListener("click", nextStatusMessage);
+    if (sCatBox) sCatBox.addEventListener("click", nextStatusMessage);
+  }
 
   /* ---------- 11. Privacidad, cookies y enlaces legales ---------- */
   // El sitio no usa cookies propias. La analítica (Vercel Web Analytics, sin

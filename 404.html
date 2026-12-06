@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -24,19 +24,43 @@
           <span class="brand__mark"><img src="img/logo.png" alt="" width="40" height="40" /></span>
           <span class="brand__name">Kozei <span>STUDIO</span></span>
         </a>
-        <a class="btn btn--outline btn--sm" href="index.html">Volver al inicio</a>
       </div>
     </header>
 
     <main>
-      <section class="notfound">
-        <div class="container notfound__inner">
-          <p class="notfound__code" aria-hidden="true">404</p>
-          <h1>No encontramos esa página.</h1>
-          <p>El enlace puede estar roto o la página ya no existe. Vuelve al inicio o mira los cursos disponibles.</p>
-          <div class="notfound__actions">
-            <a class="btn btn--primary btn--flat" href="index.html"><span>Volver al inicio</span></a>
-            <a class="btn btn--outline" href="index.html#cursos">Ver los cursos</a>
+      <section class="status status--center status--alert" data-status-page>
+        <div class="container status__inner">
+          <div class="status__text">
+            <p class="pill pill--alert"><span class="pill__dot"></span>Error 404</p>
+            <h1 class="status__title">¡Alerta! Esta página no existe.</h1>
+            <p class="status__lead">El enlace está roto o la página fue eliminada. Vuelve al inicio antes de perderte.</p>
+            <div class="status__actions">
+              <a class="btn btn--primary" href="index.html"><span>Volver al inicio</span><span class="btn__icon" data-icon="arrow"></span></a>
+              <a class="btn btn--outline" href="index.html#cursos">Ver los cursos</a>
+            </div>
+          </div>
+
+          <div class="status__visual">
+            <div class="stage" id="stage">
+              <div class="layer" style="--depth: 8" aria-hidden="true">
+                <span class="arch"></span>
+                <span class="status__code">404</span>
+              </div>
+              <div class="layer" style="--depth: 18">
+                <div class="cat-box" id="catBox">
+                  <img class="mascot" id="mascot" src="img/cat.png" alt="Mascota de Kozei STUDIO" />
+                </div>
+              </div>
+              <div class="layer" style="--depth: 30">
+                <button class="bubble is-pop" id="bubble" type="button" aria-live="polite" aria-label="Cambiar el mensaje de la mascota" data-messages='["¡MIAU! ¡Algo salió mal!", "¡Te saliste del camino!", "Aquí no hay nada. ¡Vuelve al inicio!", "¡Rápido, por aquí!"]'>
+                  <span id="bubbleText">¡MIAU! ¡Algo salió mal!</span>
+                </button>
+                <span class="bubble-tag bubble-tag--hot bubble-tag--1" aria-hidden="true">¡ALERTA!</span>
+                <span class="bubble-tag bubble-tag--left bubble-tag--2" aria-hidden="true">¿Dónde estoy?</span>
+                <span class="bubble-tag bubble-tag--hot bubble-tag--3" aria-hidden="true">¡Página perdida!</span>
+                <span class="bubble-tag bubble-tag--left bubble-tag--4" aria-hidden="true">¡Ayuda!</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
