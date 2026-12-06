@@ -11,10 +11,14 @@
    8. Efectos de tarjetas y botones
    9. Enlaces de WhatsApp
    10. Inscripción a cursos (inscripcion.html)
+   11. Privacidad, cookies y enlaces legales
    ========================================================== */
 
 (() => {
   "use strict";
+
+  // Avisa al respaldo del <head> de que el JavaScript sí cargó (ver index.html)
+  document.documentElement.classList.add("js-ready");
 
   /* ---------- 1. Configuración y utilidades ---------- */
   const CONFIG = {
@@ -141,20 +145,23 @@
   const menuToggle = $("#menuToggle");
 
   function updateHeader() {
-    header.classList.toggle("is-scrolled", window.scrollY > 24);
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
     if (fab) fab.classList.toggle("is-visible", window.scrollY > 500);
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    progressBar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    if (progressBar) progressBar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
   }
 
   function setMenu(open) {
+    if (!nav || !menuToggle) return;
     nav.classList.toggle("is-open", open);
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
   }
 
-  menuToggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
-  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  if (menuToggle && nav) {
+    menuToggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  }
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
   // Marca el enlace de la sección que cruza el centro de la pantalla
@@ -399,6 +406,118 @@
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
 
+  /* ---------- 11. Privacidad, cookies y enlaces legales ---------- */
+  // El sitio no usa cookies propias. La analítica (Vercel Web Analytics, sin
+  // cookies) solo se carga si la persona la acepta. La elección se guarda en
+  // localStorage con la clave "kozei-consent": "all" o "necessary".
+  const CONSENT_KEY = "kozei-consent";
+  const readConsent = () => {
+    try { return localStorage.getItem(CONSENT_KEY); } catch (err) { return null; }
+  };
+  const saveConsent = (value) => {
+    try { localStorage.setItem(CONSENT_KEY, value); } catch (err) { /* sin almacenamiento: se vuelve a preguntar */ }
+  };
+
+  function loadAnalytics() {
+    if (window.__kozeiAnalytics) return;
+    window.__kozeiAnalytics = true;
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    const script = document.createElement("script");
+    script.defer = true;
+    script.src = "/_vercel/insights/script.js";
+    document.head.appendChild(script);
+  }
+
+  let consentBanner = null;
+
+  function closeConsent() {
+    if (!consentBanner) return;
+    const banner = consentBanner;
+    consentBanner = null;
+    banner.classList.remove("is-in");
+    document.body.style.overflow = "";
+    setTimeout(() => banner.remove(), 400);
+  }
+
+  function chooseConsent(value) {
+    const previous = readConsent();
+    saveConsent(value);
+    closeConsent();
+    if (value === "all") loadAnalytics();
+    // Si antes había aceptado y ahora no, se recarga para detener la analítica
+    else if (previous === "all") window.location.reload();
+  }
+
+  function showConsent() {
+    if (consentBanner) return;
+    const banner = document.createElement("div");
+    banner.className = "consent";
+    banner.setAttribute("role", "dialog");
+    banner.setAttribute("aria-modal", "true");
+    banner.setAttribute("aria-labelledby", "consentTitle");
+    banner.setAttribute("aria-describedby", "consentText");
+    banner.innerHTML = `
+      <div class="consent__card">
+        <h2 class="consent__title" id="consentTitle">Tu privacidad importa</h2>
+        <p class="consent__text" id="consentText">
+          No usamos cookies publicitarias ni de seguimiento. Con tu permiso,
+          medimos las visitas con una analítica sin cookies para mejorar el
+          sitio. Elige una opción para continuar. Más detalles en la
+          <a href="cookies.html">política de cookies</a> y la
+          <a href="privacidad.html">política de privacidad</a>.
+        </p>
+        <div class="consent__actions">
+          <button class="btn btn--primary btn--sm" type="button" data-consent="all"><span>Aceptar analítica</span></button>
+          <button class="btn btn--outline btn--sm" type="button" data-consent="necessary">Solo lo necesario</button>
+        </div>
+      </div>`;
+    banner.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-consent]");
+      if (btn) chooseConsent(btn.dataset.consent);
+    });
+    // Mantiene el foco dentro del cuadro mientras está abierto
+    banner.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const btns = $$("button, a", banner);
+      const first = btns[0];
+      const last = btns[btns.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    document.body.appendChild(banner);
+    document.body.style.overflow = "hidden";
+    consentBanner = banner;
+    requestAnimationFrame(() => {
+      banner.classList.add("is-in");
+      const firstBtn = $("[data-consent]", banner);
+      if (firstBtn) firstBtn.focus({ preventScroll: true });
+    });
+  }
+
+  const savedConsent = readConsent();
+  if (savedConsent === "all") loadAnalytics();
+  else if (savedConsent !== "necessary" && !document.body.hasAttribute("data-no-consent-prompt")) setTimeout(showConsent, 600);
+
+  // Botones "Gestionar cookies" (pie de página y páginas legales)
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-cookie-settings]")) showConsent();
+  });
+
+  // Formulario de inscripción: enlaza los textos legales junto a la casilla
+  const legalAgree = $("#fAgree");
+  if (legalAgree) {
+    const field = legalAgree.closest(".field");
+    if (field && !field.querySelector(".field__legal")) {
+      const note = document.createElement("p");
+      note.className = "field__legal";
+      note.innerHTML =
+        'Consulta los <a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y la ' +
+        '<a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>. ' +
+        "Usaremos tus datos solo para gestionar tu inscripción.";
+      field.appendChild(note);
+    }
+  }
+
   /* ---------- 10. Inscripción a cursos (inscripcion.html) ---------- */
   // Datos de pago por Transfermóvil. Si "card" queda vacío, la página
   // pide el número de tarjeta por WhatsApp.
@@ -445,10 +564,10 @@
       start: "Mediados de diciembre",
       duration: "3 días",
       finish: { label: "Modalidad", value: "Online", icon: "globe" },
-      price: "1,000 CUP",
-      // PDF con el detalle del contenido (pendiente de crear en documents/).
+      price: "2,500 CUP",
+      // PDF con el detalle del contenido.
       pdf: {
-        url: "documents/Aprende-Claude-Basico.pdf",
+        url: "documents/Informacion_del_curso_Aprende_Claude.pdf",
         label: "Descargar contenido detallado (PDF)",
       },
       topics: [

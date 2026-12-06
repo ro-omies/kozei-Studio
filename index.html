@@ -10,6 +10,30 @@
     />
     <meta name="theme-color" content="#05140e" />
     <link rel="icon" href="img/favicon.ico" />
+    <link rel="apple-touch-icon" href="img/logo.png" />
+    <link rel="canonical" href="https://kozei-studio.vercel.app/" />
+
+    <!-- Vista previa al compartir el enlace -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Kozei STUDIO" />
+    <meta property="og:title" content="Kozei STUDIO | Diseño gráfico, desarrollo web y cursos" />
+    <meta property="og:description" content="Creamos tu marca y tu web, o te enseñamos a hacerlo con nuestros cursos." />
+    <meta property="og:url" content="https://kozei-studio.vercel.app/" />
+    <meta property="og:image" content="https://kozei-studio.vercel.app/img/logo.png" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Respaldo: si main.js no carga en 3 s, se muestran todas las secciones -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        setTimeout(function () {
+          if (!root.classList.contains("js-ready")) root.classList.remove("js");
+        }, 3000);
+      })();
+    </script>
+    <noscript><style>.reveal,.card,.b,.step h3,.step p{opacity:1!important;transform:none!important}</style></noscript>
 
     <!-- Tipografías -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,11 +45,7 @@
 
     <link rel="stylesheet" href="styles.css" />
     <script src="main.js" defer></script>
-    <!-- Vercel Web Analytics -->
-    <script>
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
+    <!-- La analítica de Vercel se carga desde main.js solo si la persona la acepta -->
   </head>
   <body>
     <div class="progress" aria-hidden="true">
@@ -784,11 +804,10 @@
                     <span>Más información</span>
                   </a>
                   <a
-                    class="btn btn--primary btn--magnetic"
+                    class="btn btn--primary btn--flat btn--magnetic"
                     href="inscripcion.html?curso=claude-basico"
                   >
                     <span>Inscribirme</span>
-                    <span class="btn__icon" data-icon="arrow"></span>
                   </a>
                 </div>
               </article>
@@ -1002,40 +1021,40 @@
             </div>
 
             <div class="faq__list reveal">
-              <details class="qa">
-                <summary>¿Necesito experiencia para tomar un curso?</summary>
-                <p>
-                  No. Nuestros cursos parten desde cero. Por ejemplo, "De marca
-                  a web" está pensado para quien solo tiene una idea de negocio
-                  y no sabe de diseño ni de programación.
-                </p>
-              </details>
-              <details class="qa">
-                <summary>¿Cómo me inscribo en un curso?</summary>
-                <p>
-                  Entra al curso abierto que te interesa y pulsa "Inscribirme".
-                  Llenas un formulario con tus datos, pagas por Transfermóvil y,
-                  al terminar, se abre nuestro WhatsApp para que envíes la
-                  captura del pago y formalicemos tu inscripción.
-                </p>
-              </details>
-              <details class="qa">
-                <summary>¿Qué recibo al terminar un curso?</summary>
-                <p>
-                  Depende del curso. En "Diseño gráfico básico para
-                  emprendedores" recibes un certificado. En "De marca a web"
-                  terminas con una identidad visual básica y una página web
-                  publicada con su propia dirección.
-                </p>
-              </details>
-              <details class="qa">
-                <summary>¿Cómo se cotiza una web o una tienda online?</summary>
-                <p>
-                  Cada proyecto se cotiza según lo que necesites. Cuéntanos tu
-                  idea por WhatsApp y te enviamos una propuesta con el alcance y
-                  el precio.
-                </p>
-              </details>
+              <div class="faq__group">
+                <h3 class="faq__group-title">Servicios</h3>
+                <div class="faq__items">
+                  <details class="qa">
+                    <summary>¿Qué servicios ofrecen?</summary>
+                    <p>En desarrollo web: webs informativas, tiendas online y webs a medida. En diseño gráfico: identidad visual, posts para redes sociales y estrategia de marca.</p>
+                  </details>
+                  <details class="qa">
+                    <summary>¿Cuánto cuesta una tienda online?</summary>
+                    <p>Tenemos tres paquetes con precio publicado en USD: básico (1,500), pro (2,000) y premium (2,500). Puedes ver qué incluye cada uno en la sección de servicios.</p>
+                  </details>
+                  <details class="qa">
+                    <summary>¿Cómo se cotiza una web o un diseño?</summary>
+                    <p>Cada proyecto se cotiza según lo que necesites. Cuéntanos tu idea por WhatsApp y te enviamos una propuesta con el alcance y el precio.</p>
+                  </details>
+                </div>
+              </div>
+              <div class="faq__group">
+                <h3 class="faq__group-title">Cursos</h3>
+                <div class="faq__items">
+                  <details class="qa">
+                    <summary>¿Necesito experiencia para tomar un curso?</summary>
+                    <p>No. Nuestros cursos parten desde cero. Por ejemplo, "De marca a web" está pensado para quien solo tiene una idea de negocio y no sabe de diseño ni de programación.</p>
+                  </details>
+                  <details class="qa">
+                    <summary>¿Cómo me inscribo y cómo pago?</summary>
+                    <p>Entra al curso abierto que te interesa y pulsa "Inscribirme". Llenas un formulario con tus datos, pagas por Transfermóvil y, al terminar, se abre nuestro WhatsApp para que envíes la captura del pago y formalicemos tu inscripción.</p>
+                  </details>
+                  <details class="qa">
+                    <summary>¿Qué hago si las inscripciones están cerradas?</summary>
+                    <p>Escríbenos por WhatsApp y pide que te avisemos cuando abra la próxima edición. Así no te pierdes la apertura.</p>
+                  </details>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1182,6 +1201,12 @@
             © <span id="year">2026</span> Kozei STUDIO. Diseño gráfico y
             desarrollo web.
           </p>
+          <nav class="footer__legal" aria-label="Información legal">
+            <a href="terminos.html">Términos y condiciones</a>
+            <a href="privacidad.html">Privacidad</a>
+            <a href="cookies.html">Cookies</a>
+            <button type="button" data-cookie-settings>Gestionar cookies</button>
+          </nav>
           <a href="#inicio" class="to-top">
             <span>Volver arriba</span>
             <span class="to-top__icon" data-icon="arrow"></span>
