@@ -21,11 +21,18 @@
 
     <link rel="stylesheet" href="styles.css" />
     <script src="main.js" defer></script>
-    <!-- Vercel Web Analytics -->
+    <!-- La analítica de Vercel se carga desde main.js solo si la persona la acepta -->
+
+    <!-- Respaldo: si main.js no carga en 3 s, se muestran todas las secciones -->
     <script>
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      (function () {
+        var root = document.documentElement;
+        setTimeout(function () {
+          if (!root.classList.contains("js-ready")) root.classList.add("js-failed");
+        }, 3000);
+      })();
     </script>
-    <script defer src="/_vercel/insights/script.js"></script>
+    <noscript><style>.reveal,.card,.b,.step h3,.step p{opacity:1!important;transform:none!important}</style></noscript>
   </head>
   <body>
     <div class="progress" aria-hidden="true">
@@ -285,6 +292,12 @@
             © <span id="year">2026</span> Kozei STUDIO. Diseño gráfico y
             desarrollo web.
           </p>
+          <nav class="footer__legal" aria-label="Información legal">
+            <a href="terminos.html">Términos y condiciones</a>
+            <a href="privacidad.html">Privacidad</a>
+            <a href="cookies.html">Cookies</a>
+            <button type="button" data-cookie-settings>Gestionar cookies</button>
+          </nav>
           <a href="#inscripcion" class="to-top">
             <span>Volver arriba</span>
             <span class="to-top__icon" data-icon="arrow"></span>

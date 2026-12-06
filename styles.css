@@ -998,19 +998,20 @@ ul { list-style: none; }
 .qa p a:hover { color: #fff; }
 .faq__intro { align-self: start; }
 
-/* ---------- Respaldo si el JavaScript no carga o está desactivado ---------- */
-/* El <head> añade .js a <html>; si main.js no arranca, se quita y todo se ve. */
-html:not(.js) .reveal,
-html:not(.js) .card,
-html:not(.js) .split-inner,
-html:not(.js) .b,
-html:not(.js) .step h3,
-html:not(.js) .step p { opacity: 1 !important; transform: none !important; transition: none !important; }
-html:not(.js) .char { opacity: 1 !important; }
-html:not(.js) .fab { display: none; }
-html:not(.js) .menu-toggle { display: none; }
+/* ---------- Respaldo si el JavaScript no carga ---------- */
+/* El <head> de cada página añade .js-failed a <html> si main.js no arranca en 3 s.
+   Las páginas sin ese script no se ven afectadas. */
+html.js-failed .reveal,
+html.js-failed .card,
+html.js-failed .split-inner,
+html.js-failed .b,
+html.js-failed .step h3,
+html.js-failed .step p { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.js-failed .char { opacity: 1 !important; }
+html.js-failed .fab { display: none; }
+html.js-failed .menu-toggle { display: none; }
 @media (max-width: 959px) {
-  html:not(.js) .nav { position: static; opacity: 1; transform: none; pointer-events: auto; flex-wrap: wrap; }
+  html.js-failed .nav { position: static; opacity: 1; transform: none; pointer-events: auto; flex-wrap: wrap; }
 }
 
 /* ---------- Páginas de estado: 404 y mantenimiento ----------

@@ -27,9 +27,8 @@
     <script>
       (function () {
         var root = document.documentElement;
-        root.classList.add("js");
         setTimeout(function () {
-          if (!root.classList.contains("js-ready")) root.classList.remove("js");
+          if (!root.classList.contains("js-ready")) root.classList.add("js-failed");
         }, 3000);
       })();
     </script>
