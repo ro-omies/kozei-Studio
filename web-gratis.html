@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web informativa gratis para tu negocio | Kozei STUDIO</title>
+    <meta name="description" content="Convocatoria de Kozei STUDIO: desarrollamos gratis una web informativa para negocios con identidad visual. Revisa los requisitos y postula." />
+    <meta name="theme-color" content="#05140e" />
+    <link rel="icon" href="img/favicon.ico" />
+    <link rel="apple-touch-icon" href="img/logo.png" />
+    <link rel="canonical" href="https://kozei-studio.vercel.app/web-gratis.html" />
+
+    <!-- Vista previa al compartir el enlace -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Kozei STUDIO" />
+    <meta property="og:title" content="Te creamos tu web informativa gratis | Kozei STUDIO" />
+    <meta property="og:description" content="Convocatoria para negocios con identidad visual. Cupos limitados." />
+    <meta property="og:url" content="https://kozei-studio.vercel.app/web-gratis.html" />
+    <meta property="og:image" content="https://kozei-studio.vercel.app/img/logo.png" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Respaldo: si main.js no carga en 3 s, se muestran todas las secciones -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        setTimeout(function () {
+          if (!root.classList.contains("js-ready")) root.classList.add("js-failed");
+        }, 3000);
+      })();
+    </script>
+    <noscript><style>.reveal,.card,.b,.step h3,.step p{opacity:1!important;transform:none!important}</style></noscript>
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body class="legal-page">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+    <header class="header" id="header">
+      <div class="container header__inner">
+        <a href="index.html" class="brand" aria-label="Kozei STUDIO, ir al inicio">
+          <span class="brand__mark"
+            ><img src="img/logo.png" alt="" width="40" height="40"
+          /></span>
+          <span class="brand__name">Kozei <span>STUDIO</span></span>
+        </a>
+
+        <nav class="nav" id="nav" aria-label="Principal">
+          <a href="index.html#servicios" class="nav__link" data-section="estudio servicios">Servicios</a>
+          <a href="index.html#proceso" class="nav__link" data-section="proceso">Proceso</a>
+          <a href="index.html#cursos" class="nav__link" data-section="cursos">Cursos</a>
+          <a href="index.html#ventajas" class="nav__link" data-section="ventajas">Por qué elegirnos</a>
+          <a href="index.html#contacto" class="nav__link" data-section="faq contacto">Contacto</a>
+        </nav>
+
+        <a
+          class="btn btn--primary btn--sm header__cta"
+          data-wa="Hola, quiero más información sobre la web gratis de Kozei STUDIO."
+          href="index.html#contacto"
+          target="_blank"
+          rel="noopener"
+        >
+          <span>Escríbenos</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <!-- ================= PORTADA ================= -->
+      <section class="legal-hero fw-hero" id="inicio">
+        <div class="hero__bg" aria-hidden="true">
+          <span class="hero__grid"></span>
+          <span class="glow glow--a"></span>
+          <span class="glow glow--b"></span>
+          <span class="noise"></span>
+        </div>
+        <div class="container">
+          <!-- Convocatoria abierta -->
+          <span class="pill reveal" data-fw-when="open">
+            <span class="pill__dot" aria-hidden="true"></span>
+            <span class="pill__text"><span class="pill__label">Convocatoria abierta:</span> <strong data-fw-count="cupo|cupos">2 cupos</strong></span>
+          </span>
+          <!-- Convocatoria cerrada -->
+          <span class="pill reveal" data-fw-when="closed" hidden>
+            <span class="pill__text"><strong>Convocatoria cerrada</strong></span>
+          </span>
+
+          <h1 class="hero__title" data-split>Te creamos tu web informativa gratis.</h1>
+
+          <p class="hero__lead reveal" style="--d: 0.3s">
+            Elegimos <span data-fw-count="negocio|negocios">2 negocios</span>, con prioridad para los de identidad visual completa, y les hacemos su web sin costo. A cambio, la web se muestra en nuestro portfolio.
+          </p>
+
+          <div class="hero__actions reveal" style="--d: 0.45s">
+            <a class="btn btn--primary btn--magnetic" href="#postular" data-fw-when="open">
+              <span>Postular mi negocio</span>
+              <span class="btn__icon" data-icon="arrow"></span>
+            </a>
+            <a class="btn btn--primary btn--flat" href="#" data-fw-notify data-fw-when="closed" target="_blank" rel="noopener" hidden>
+              <span>Avisarme de la próxima</span>
+            </a>
+            <a class="btn btn--ghost" href="#requisitos">
+              <span class="icon" data-icon="check"></span>
+              <span>Ver requisitos</span>
+            </a>
+          </div>
+
+          <ul class="facts reveal" style="--d: 0.6s">
+            <li><span class="icon" data-icon="users"></span><div><small>Cupos</small><strong data-fw-count="negocio|negocios">2 negocios</strong></div></li>
+            <li><span class="icon" data-icon="clock"></span><div><small>Entrega</small><strong>Unas 2 semanas</strong></div></li>
+            <li><span class="icon" data-icon="tag"></span><div><small>Costo de la web</small><strong>Gratis</strong></div></li>
+            <li><span class="icon" data-icon="target"></span><div><small>Selección</small><strong>Por revisión</strong></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="legal-nav" aria-label="En esta página">
+        <div class="container legal-nav__inner">
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#incluye">Qué incluye</a>
+          <a href="#requisitos">Requisitos</a>
+          <a href="#condiciones">Condiciones</a>
+          <a href="#postular">Postular</a>
+        </div>
+      </nav>
+
+      <!-- ================= CÓMO FUNCIONA ================= -->
+      <section class="section section--light fw-sec" id="como-funciona">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title" data-split>Así funciona la convocatoria.</h2>
+            <p class="section__lead reveal">
+              No elegimos por orden de llegada. Revisamos todas las solicitudes y escogemos las que mejor encajan.
+            </p>
+          </div>
+
+          <ol class="steps" id="steps">
+            <li class="step">
+              <span class="step__num">1</span>
+              <div>
+                <h3>Aplicas</h3>
+                <p>Llenas el formulario y nos cuentas de tu negocio y de tu identidad visual.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num">2</span>
+              <div>
+                <h3>Revisamos tu solicitud</h3>
+                <p>Valoramos la calidad de tu identidad visual y la variedad de rubros entre los elegidos.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num">3</span>
+              <div>
+                <h3>Te avisamos por WhatsApp</h3>
+                <p>Si te elegimos, te escribimos para que nos envíes tus textos, fotos y datos de contacto.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num">4</span>
+              <div>
+                <h3>Desarrollamos y publicamos</h3>
+                <p>Hacemos tu web y la publicamos en un enlace de vercel.app, en unas 2 semanas desde que recibimos todo.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================= QUÉ INCLUYE ================= -->
+      <section class="section section--dark fw-sec" id="incluye">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title" data-split>Qué incluye y qué no.</h2>
+            <p class="section__lead reveal">
+              La web es gratis. Lo que va más allá de ella se cotiza aparte y solo se hace si tú lo pides.
+            </p>
+          </div>
+
+          <div class="fw-two">
+            <article class="card card--dark" data-card>
+              <span class="feature__icon" data-icon="globe"></span>
+              <h3>Incluido sin costo</h3>
+              <ul class="ticks">
+                <li><span class="icon" data-icon="check"></span>Web informativa de una página.</li>
+                <li><span class="icon" data-icon="check"></span>Diseño adaptado al móvil, con tu identidad visual.</li>
+                <li><span class="icon" data-icon="check"></span>Botón de WhatsApp para que tus clientes te escriban.</li>
+                <li><span class="icon" data-icon="check"></span>Publicación en un enlace de vercel.app.</li>
+                <li><span class="icon" data-icon="check"></span>Alojamiento en Kozei STUDIO mientras la web esté publicada.</li>
+              </ul>
+            </article>
+            <article class="card card--dark" data-card>
+              <span class="feature__icon" data-icon="tag"></span>
+              <h3>No incluido (servicios de pago)</h3>
+              <ul class="ticks ticks--no">
+                <li><span class="icon" data-icon="cross"></span>Dominio propio.</li>
+                <li><span class="icon" data-icon="cross"></span>Páginas adicionales, tienda online o funciones extra.</li>
+                <li><span class="icon" data-icon="cross"></span>Mantenimiento y actualizaciones de contenido.</li>
+                <li><span class="icon" data-icon="cross"></span>Cambios y trabajo nuevo después de la entrega.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="legal-note fw-note reveal">
+            <p><strong>Servicios adicionales:</strong> se cotizan por WhatsApp según lo que necesites. Si no los contratas, tu web sigue publicada tal como se entregó.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= REQUISITOS ================= -->
+      <section class="section section--light lsec fw-sec" id="requisitos">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <h2 class="section__title" data-split>Requisitos para postular.</h2>
+          </div>
+          <div class="lsec__body">
+            <p class="reveal lsec__lead">Para que la web quede bien necesitamos que tu negocio llegue con la base lista. Esto es lo que valoramos:</p>
+            <ul class="legal-list">
+              <li class="legal-item legal-item--titled reveal" style="--d:0.00s"><strong>Identidad visual completa</strong>Logo, nombre, colores, tipografía y estilo ya definidos. Puedes postular aunque te falte alguno, pero las solicitudes completas tienen prioridad.</li>
+              <li class="legal-item legal-item--titled reveal" style="--d:0.07s"><strong>Contenido listo</strong>Textos, fotos y datos de contacto preparados para enviárnoslos cuando te elijamos.</li>
+              <li class="legal-item legal-item--titled reveal" style="--d:0.14s"><strong>Permiso para el portfolio</strong>Aceptas que Kozei STUDIO muestre tu web y tu marca en su portfolio.</li>
+              <li class="legal-item legal-item--titled reveal" style="--d:0.21s"><strong>Responder a tiempo</strong>Contestas nuestros mensajes durante el desarrollo. El plazo de entrega depende de ello.</li>
+            </ul>
+            <div class="legal-note reveal">
+              <p><strong>¿Aún no tienes identidad visual?</strong> Podemos crearla contigo con nuestro <a href="index.html#servicios">servicio de identidad visual</a>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CONDICIONES ================= -->
+      <section class="section section--dark lsec fw-sec" id="condiciones">
+        <div class="container lsec__grid">
+          <div class="lsec__head">
+            <h2 class="section__title" data-split>Condiciones del proyecto.</h2>
+          </div>
+          <div class="lsec__body">
+            <p class="reveal lsec__lead">Como la web es gratuita, las reglas quedan claras desde el principio. Léelas antes de postular.</p>
+            <ul class="legal-list">
+              <li class="legal-item legal-item--titled reveal" style="--d:0.00s"><strong>La web es de Kozei STUDIO</strong>Kozei STUDIO se reserva los derechos sobre la web que desarrolla. La web queda alojada en el servidor de Kozei STUDIO y la administramos nosotros. Tu marca, tu logo, tus textos y tus fotos siguen siendo tuyos.</li>
+              <li class="legal-item legal-item--titled reveal" style="--d:0.07s"><strong>Servicios adicionales de pago</strong>Dominio propio, páginas adicionales, mantenimiento, actualizaciones y cambios posteriores a la entrega no están incluidos. Se cotizan aparte.</li>
+              <li class="legal-item legal-item--titled reveal" style="--d:0.14s"><strong>Portfolio</strong>Tu web se mostrará en el portfolio de Kozei STUDIO. Al terminar, te pediremos una frase sobre tu experiencia, pero es opcional.</li>
+              <li class="legal-item legal-item--titled reveal" style="--d:0.21s"><strong>Selección</strong>Elegimos por revisión, no por orden de llegada. Enviar el formulario no garantiza un cupo.</li>
+              <li class="legal-item legal-item--titled reveal" style="--d:0.28s"><strong>Plazo</strong>Unas 2 semanas desde que recibimos todo tu contenido.</li>
+            </ul>
+            <p class="reveal">Puedes consultar el detalle en los <a href="terminos.html">Términos y condiciones</a> y en la <a href="privacidad.html#web-gratis">Política de privacidad</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= POSTULAR ================= -->
+      <section class="section section--light fw-sec" id="postular">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title" data-split>Postula tu negocio.</h2>
+            <p class="section__lead reveal">
+              Llena el formulario. Al enviarlo se abre WhatsApp con tu solicitud lista y tú decides si la envías.
+            </p>
+          </div>
+
+          <!-- Formulario (convocatoria abierta) -->
+          <div class="fw-grid" data-fw-when="open">
+            <aside class="fw-aside reveal">
+              <h3>Antes de enviar</h3>
+              <ul class="ticks">
+                <li><span class="icon" data-icon="check"></span>Ten a mano tu logo, colores y tipografía.</li>
+                <li><span class="icon" data-icon="check"></span>Piensa qué quieres mostrar en tu web.</li>
+                <li><span class="icon" data-icon="check"></span>Solo elegiremos <span data-fw-count="negocio|negocios">2 negocios</span>.</li>
+              </ul>
+              <p class="enroll__hint">Si te elegimos, te escribiremos por WhatsApp al número que indiques.</p>
+            </aside>
+
+            <div class="fw-card reveal">
+              <form class="fw-form" id="fwForm" novalidate>
+                <div class="field">
+                  <label for="fwBiz">Nombre del negocio</label>
+                  <input id="fwBiz" type="text" autocomplete="organization" placeholder="Nombre de tu negocio" />
+                  <p class="field__error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="fwField">Rubro</label>
+                  <input id="fwField" type="text" placeholder="Ej.: cafetería, barbería, ropa, repostería" />
+                  <p class="field__error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="fwContact">Persona de contacto</label>
+                  <input id="fwContact" type="text" autocomplete="name" placeholder="Nombre y apellidos" />
+                  <p class="field__error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="fwPhone">WhatsApp</label>
+                  <input id="fwPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ej.: 5355551234" />
+                  <p class="field__error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="fwProvince">Provincia</label>
+                  <input id="fwProvince" type="text" autocomplete="address-level1" placeholder="Tu provincia" />
+                  <p class="field__error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="fwSocial">Instagram u otra red <small>(opcional)</small></label>
+                  <input id="fwSocial" type="text" placeholder="@tunegocio o enlace" />
+                </div>
+
+                <fieldset class="field fw-identity">
+                  <legend>¿Qué parte de tu identidad visual ya tienes?<small>Marca todo lo que tengas. Con los cinco, tu solicitud tiene prioridad.</small></legend>
+                  <div class="checks">
+                    <label class="check"><input type="checkbox" name="identity" value="logo" /><span>Logo</span></label>
+                    <label class="check"><input type="checkbox" name="identity" value="name" /><span>Nombre</span></label>
+                    <label class="check"><input type="checkbox" name="identity" value="colors" /><span>Colores</span></label>
+                    <label class="check"><input type="checkbox" name="identity" value="type" /><span>Tipografía</span></label>
+                    <label class="check"><input type="checkbox" name="identity" value="style" /><span>Estilo visual</span></label>
+                  </div>
+                </fieldset>
+
+                <!-- Aviso si falta algo de la identidad visual -->
+                <div class="fw-unmet" id="fwUnmet" role="status" hidden>
+                  <p><strong>Puedes enviar tu solicitud igualmente.</strong> Te falta: <span id="fwMissing"></span>. Las solicitudes con la identidad visual completa tienen prioridad.</p>
+                  <p>Te sugerimos solicitar nuestro servicio de identidad visual.</p>
+                  <div class="legal-actions">
+                    <a class="btn btn--primary btn--sm btn--flat" href="#" data-wa="Hola, quiero información sobre el servicio de identidad visual de Kozei STUDIO." target="_blank" rel="noopener"><span>Pedir mi identidad visual</span></a>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="fwAbout">¿Qué quieres que muestre tu web?</label>
+                  <textarea id="fwAbout" rows="4" placeholder="Ej.: quiénes somos, qué ofrecemos, horario, ubicación y fotos de nuestro trabajo"></textarea>
+                  <p class="field__error" aria-live="polite"></p>
+                </div>
+
+                <div class="field">
+                  <label class="agree"><input type="checkbox" id="fwPortfolio" /><span>Acepto que Kozei STUDIO muestre mi web y mi marca en su portfolio.</span></label>
+                  <p class="field__error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label class="agree"><input type="checkbox" id="fwRights" /><span>Entiendo que Kozei STUDIO se reserva los derechos sobre la web y que queda alojada en su servidor. El mantenimiento, las actualizaciones y otros servicios adicionales son de pago.</span></label>
+                  <p class="field__error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label class="agree"><input type="checkbox" id="fwAgree" /><span>Acepto la política de privacidad y que usen estos datos para evaluar mi solicitud.</span></label>
+                  <p class="field__legal">Consulta los <a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
+                  <p class="field__error" aria-live="polite"></p>
+                </div>
+
+                <button class="btn btn--primary btn--flat enroll__submit" id="fwSubmit" type="submit"><span>Enviar solicitud por WhatsApp</span></button>
+                <p class="enroll__hint">Se abrirá WhatsApp con tu solicitud escrita. Tú decides si la envías.</p>
+                <p class="enroll__fallback" id="fwFallback" hidden>¿No se abrió WhatsApp? <a id="fwFallbackLink" href="#" target="_blank" rel="noopener">Pulsa aquí para abrirlo</a>.</p>
+              </form>
+            </div>
+          </div>
+
+          <!-- Convocatoria cerrada -->
+          <div class="fw-card fw-closed" data-fw-when="closed" hidden>
+            <h3 class="fw-card__title">Esta convocatoria está cerrada.</h3>
+            <p>Ya elegimos a los negocios de esta edición. Escríbenos y te avisamos cuando abramos la próxima.</p>
+            <a class="btn btn--primary btn--flat" href="#" data-fw-notify target="_blank" rel="noopener"><span>Avisarme de la próxima</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a href="index.html" class="brand" aria-label="Kozei STUDIO, ir al inicio">
+              <span class="brand__mark"
+                ><img src="img/logo.png" alt="" width="40" height="40"
+              /></span>
+              <span class="brand__name">Kozei <span>STUDIO</span></span>
+            </a>
+            <p>
+              Estudio de diseño gráfico y desarrollo web con base en Cuba.
+              Cursos prácticos para emprendedores y creadores.
+            </p>
+            <a
+              class="btn btn--outline btn--sm"
+              data-wa="Hola, quiero más información sobre Kozei STUDIO."
+              href="index.html#contacto"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="icon" data-icon="chat"></span>
+              <span>Escríbenos por WhatsApp</span>
+            </a>
+          </div>
+
+          <nav class="footer__col" aria-label="Explorar">
+            <h4>Explorar</h4>
+            <a href="index.html">Inicio</a>
+            <a href="index.html#servicios">Servicios</a>
+            <a href="index.html#proceso">Proceso</a>
+            <a href="index.html#cursos">Cursos</a>
+            <a href="index.html#ventajas">Por qué elegirnos</a>
+            <a href="index.html#contacto">Contacto</a>
+          </nav>
+
+          <nav class="footer__col" aria-label="Servicios">
+            <h4>Servicios</h4>
+            <a href="index.html#servicios">Web informativa</a>
+            <a href="index.html#planes">Tienda online</a>
+            <a href="index.html#servicios">Web a medida</a>
+            <a href="web-gratis.html">Web gratis</a>
+            <a href="index.html#cursos">Cursos</a>
+          </nav>
+        </div>
+
+        <div class="footer__bottom">
+          <p>© <span id="year">2026</span> Kozei STUDIO. Diseño gráfico y desarrollo web.</p>
+          <nav class="footer__legal" aria-label="Información legal">
+            <a href="terminos.html">Términos y condiciones</a>
+            <a href="privacidad.html">Privacidad</a>
+            <a href="cookies.html">Cookies</a>
+            <button type="button" data-cookie-settings>Gestionar cookies</button>
+          </nav>
+          <a href="index.html" class="to-top">
+            <span>Volver al inicio</span>
+            <span class="to-top__icon" data-icon="arrow"></span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      /* Marca en el índice la sección que cruza el centro de la pantalla */
+      (function () {
+        var links = [].slice.call(document.querySelectorAll(".legal-nav a"));
+        if (!links.length || !("IntersectionObserver" in window)) return;
+        var bar = document.querySelector(".legal-nav__inner");
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            if (e.target.classList.contains("legal-hero")) {
+              links.forEach(function (a) { a.classList.remove("is-active"); });
+              if (bar) bar.scrollTo({ left: 0, behavior: "smooth" });
+              return;
+            }
+            links.forEach(function (a) {
+              var on = a.getAttribute("href") === "#" + e.target.id;
+              a.classList.toggle("is-active", on);
+              if (on && bar) bar.scrollTo({ left: a.offsetLeft - 24, behavior: "smooth" });
+            });
+          });
+        }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+        document.querySelectorAll(".legal-hero, .fw-sec").forEach(function (s) { io.observe(s); });
+      })();
+    </script>
+  </body>
+</html>

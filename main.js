@@ -752,4 +752,96 @@
       });
     }
   }
+
+  /* ---------- 13. Web gratis (web-gratis.html) ---------- */
+  const fwForm = $("#fwForm");
+  if (fwForm) {
+    $$("[data-fw-notify]").forEach((a) => (a.href = waLink("Hola, avísenme cuando abra la próxima convocatoria de web gratis.")));
+
+    const val = (id) => $(id).value.trim();
+    const setError = (el, msg) => {
+      const field = el.closest(".field");
+      field.classList.toggle("is-invalid", !!msg);
+      $(".field__error", field).textContent = msg;
+    };
+    const required = [
+      ["#fwBiz", "Nombre del negocio"],
+      ["#fwField", "Rubro"],
+      ["#fwContact", "Persona de contacto"],
+      ["#fwPhone", "WhatsApp"],
+      ["#fwProvince", "Provincia"],
+      ["#fwAbout", "Qué quiero en mi web"],
+    ];
+    const agreements = ["#fwPortfolio", "#fwRights", "#fwAgree"];
+    const boxes = $$('input[name="identity"]', fwForm);
+    const unmet = $("#fwUnmet");
+
+    // Sugerencia si falta algo de la identidad visual (no bloquea el envío)
+    const names = (checked) => boxes.filter((b) => b.checked === checked).map((b) => b.parentElement.textContent.trim().toLowerCase());
+    const showMissing = () => {
+      const missing = names(false);
+      unmet.hidden = !missing.length;
+      $("#fwMissing").textContent = missing.join(", ");
+    };
+
+    // Quita el aviso o el error en cuanto la persona lo corrige
+    fwForm.addEventListener("input", (e) => {
+      if (e.target.name === "identity") showMissing();
+      else if (e.target.closest(".field.is-invalid")) setError(e.target, "");
+    });
+
+    fwForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let first = null;
+      const check = (el, ok, msg) => {
+        setError(el, ok ? "" : msg);
+        if (!ok && !first) first = el;
+      };
+
+      required.forEach(([id]) => {
+        const el = $(id);
+        const v = el.value.trim();
+        if (id === "#fwPhone") check(el, v.replace(/\D/g, "").length >= 8, "Escribe un número de WhatsApp válido.");
+        else check(el, v.length >= 2, "Completa este campo.");
+      });
+      agreements.forEach((id) => check($(id), $(id).checked, "Marca esta casilla para continuar."));
+      if (first) return first.focus();
+
+      const social = val("#fwSocial");
+      const lines = [
+        "Hola, equipo de Kozei STUDIO.",
+        "",
+        `Mi nombre es ${val("#fwContact")} y quiero postular mi negocio, *${val("#fwBiz")}*, a la convocatoria de web informativa gratis.`,
+        "",
+        "*DATOS DEL NEGOCIO*",
+        `• Nombre: ${val("#fwBiz")}`,
+        `• Rubro: ${val("#fwField")}`,
+        `• Provincia: ${val("#fwProvince")}`,
+        ...(social ? [`• Red social: ${social}`] : []),
+        "",
+        "*DATOS DE CONTACTO*",
+        `• Persona de contacto: ${val("#fwContact")}`,
+        `• WhatsApp: ${val("#fwPhone")}`,
+        "",
+        "*LO QUE QUIERO MOSTRAR EN MI WEB*",
+        val("#fwAbout"),
+        "",
+        "*IDENTIDAD VISUAL*",
+        `• Tengo: ${names(true).join(", ") || "ningún elemento todavía"}`,
+        ...(names(false).length ? [`• Me falta: ${names(false).join(", ")}`] : []),
+        "",
+        "*CONDICIONES ACEPTADAS*",
+        "• Mostrar mi web y mi marca en el portfolio de Kozei STUDIO.",
+        "• Kozei STUDIO se reserva los derechos sobre la web y la aloja en su servidor. El mantenimiento, las actualizaciones y otros servicios adicionales son de pago.",
+        "• Política de privacidad y uso de mis datos para evaluar la solicitud.",
+        "",
+        "Quedo a la espera de su respuesta. ¡Muchas gracias!",
+      ];
+
+      const url = waLink(lines.join("\n"));
+      $("#fwFallbackLink").href = url;
+      $("#fwFallback").hidden = false;
+      window.location.href = url;
+    });
+  }
 })();

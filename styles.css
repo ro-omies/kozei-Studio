@@ -1206,3 +1206,72 @@ html.js-failed .menu-toggle { display: none; }
   .legal-item::before { left: 0.9rem; top: 1.1rem; }
   .legal-actions .btn { width: 100%; justify-content: center; }
 }
+
+/* ==========================================================
+   13. Web gratis (web-gratis.html)
+   ========================================================== */
+.legal-page [hidden] { display: none !important; }
+.fw-sec { scroll-margin-top: calc(var(--header-h) + 3.6rem); }
+.fw-hero .facts { margin: 2.5rem 0 0; }
+
+.fw-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.fw-two .card h3 { margin-bottom: 1.1rem; }
+.fw-two .ticks { margin-bottom: 0; }
+/* Cruz para "No incluido" */
+.ticks--no .icon { position: relative; color: var(--fg-muted); }
+.ticks--no .icon svg { display: none; }
+.ticks--no .icon::before { content: "×"; font-size: 1.35rem; line-height: 1; }
+.fw-note { margin-top: 1.25rem; }
+
+.fw-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }
+.fw-aside h3, .fw-card__title { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.25; margin-bottom: 1rem; }
+.fw-aside .ticks { margin-bottom: 1.25rem; }
+
+/* Tarjeta oscura: restablece los colores dentro de la sección clara */
+.fw-card {
+  --fg: #e8f4ec; --fg-muted: #93ab9d; --rule: rgba(185, 243, 212, 0.18);
+  background: var(--surface); color: var(--fg); border-radius: var(--radius);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+.fw-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
+.fw-form > * { grid-column: 1 / -1; min-width: 0; }
+.fw-form .field { align-content: start; }
+
+.field textarea {
+  width: 100%; min-height: 7.5rem; padding: 0.85rem 1.1rem; resize: vertical;
+  font: inherit; color: var(--fg); background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--rule); border-radius: 16px;
+}
+.field textarea::placeholder { color: #6f897b; }
+.field textarea:focus { border-color: var(--emerald); }
+.field.is-invalid textarea { border-color: #ff8f7d; }
+.field__legal { font-size: 0.85rem; color: var(--fg-muted); padding-left: 2rem; }
+.field__legal a { color: var(--mint); text-decoration: underline; }
+
+.fw-identity { border: 0; }
+.fw-identity legend { font-weight: 500; margin-bottom: 0.75rem; }
+.fw-identity legend small { display: block; font-weight: 400; font-size: 0.86rem; color: var(--fg-muted); }
+.checks { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.field .check { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.6rem 1rem; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--emerald); }
+.check:has(input:checked) { border-color: var(--emerald); background: rgba(34, 197, 139, 0.14); }
+
+.fw-unmet { display: grid; gap: 0.6rem; padding: 1.2rem; border: 1px solid #ff8f7d; border-radius: 18px; }
+.fw-unmet .legal-actions { margin-top: 0.4rem; }
+.fw-form .enroll__submit { justify-self: stretch; justify-content: center; }
+.fw-closed { display: grid; justify-items: start; gap: 1rem; max-width: 40rem; }
+.fw-closed .fw-card__title { margin-bottom: 0; }
+
+@media (min-width: 640px) {
+  .fw-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fw-form > .field:nth-child(-n+6) { grid-column: auto; }
+}
+@media (min-width: 900px) {
+  .fw-hero .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fw-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fw-grid { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 3rem; }
+  .fw-aside { position: sticky; top: calc(var(--header-h) + 5rem); }
+}
+
+/* Índice centrado; "safe" permite deslizarlo sin cortes en móvil */
+.legal-page .fw-hero + .legal-nav .legal-nav__inner { justify-content: safe center; }
